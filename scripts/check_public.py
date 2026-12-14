@@ -15,7 +15,7 @@ scripts/check_public.py tests/test_public.py
 """.split())
 RULES = {
     "key": r"-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----",
-    "credential": r"(?:gh[pousr]_|github_pat_|sk-|xox[baprs]-|AKIA|ASIA)[\w-]{12,}",
+    "credential": r"(?:gh[pousr]_|github_pat_|mp[ic]_|sk-|xox[baprs]-|AKIA|ASIA)[\w-]{12,}",
     "assignment": r"""(?:api[_-]?key|token|password|passwd|secret)["']?\s*[:=]\s*["']?[^\s"'<>]{4,}""",
     "authorization": r"bearer\s+[\w./+=-]{8,}|://[^/\s]+:[^/\s]+@",
     "local path": r"(?:/(?:Users|Volumes|home|private/var)/|[a-z]:[\\/]Users[\\/])",

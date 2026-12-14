@@ -59,6 +59,12 @@ class PublicCheckTest(unittest.TestCase):
                 (self.root / "README.md").write_text("clean")
                 self.check(error=kind)
 
+    def test_unlabeled_platform_credentials(self):
+        for prefix in ("mpi_", "mpc_"):
+            with self.subTest(prefix=prefix):
+                self.stage("README.md", prefix + "synthetic-value")
+                self.check(error="credential")
+
     def test_removed_from_tip(self):
         self.stage("README.md", "sk-" + "synthetic-value")
         self.git("commit", "-qm", "first")
