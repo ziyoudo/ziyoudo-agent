@@ -4,7 +4,7 @@
 
 An open-source, platform-agnostic engineering framework for AI agent collaboration, project bootstrapping, workflow orchestration, governance, and independent auditing.
 
-**Phase 0 · design under review preparation.** Start with a written task, a bounded change and a review tied to one commit. The only executable here checks this repository for publication. There is no agent runtime or installer.
+**Phase 0 · candidate for independent review.** Start with a written task, a bounded change and a review tied to one commit. The only executable here checks this repository for publication. There is no agent runtime or installer.
 
 ## Walk through a real task
 
@@ -18,6 +18,16 @@ python3 scripts/check_public.py
 ```
 
 The second command reads Git's index. Reviewers should also check the entire outgoing history using the baseline in the plan. Keep private material out of this checkout.
+
+## Find a decision
+
+| Question | Where to look |
+| --- | --- |
+| How do the parts fit together? | [Architecture](docs/ARCHITECTURE.md) and [roadmap](docs/ROADMAP.md) |
+| Who can assign, review or approve a task? | [Permissions](docs/governance/ROLE_AND_PERMISSION_MODEL.md) and [record forms](docs/governance/PROCESS.md) |
+| What is supported by evidence? | [Practice inventory](docs/research/EXTRACTION_INVENTORY.md) and [Phase 0 review request](https://github.com/ziyoudo/ziyoudo-agent/pull/1) |
+| What might come next? | [Phase 1 proposal](docs/progress/plans/ZA-BOOTSTRAP-001-plan.md) |
+| How can I contribute safely? | [Contributing](CONTRIBUTING.md), [public boundary](docs/governance/OPEN_SOURCE_BOUNDARY.md) and [security reporting](SECURITY.md) |
 
 ## License
 
