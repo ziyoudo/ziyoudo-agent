@@ -1,6 +1,6 @@
 # Ziyoudo Forge · Architecture v0.2 · Proposed
 
-[Entry](#entry) · [Product discovery](#discovery) · [Readiness](#readiness) · [Risk and cost](#economy) · [Roadmap](ROADMAP.md)
+[Entry](#entry) · [Product discovery](#discovery) · [Readiness](#readiness) · [Risk classification](#5-how-much-process-is-enough) · [Governance profiles and cost](#economy) · [Roadmap](ROADMAP.md)
 
 Sections 1–12 retain the Phase 0 contracts. The lifecycle proposal below adds entry points, evidence and task-level tailoring. All examples are synthetic.
 
@@ -36,16 +36,28 @@ A task revision tracks approved scope. A commit identifies one implementation of
 
 ## 5. How much process is enough?
 
-Apply the first matching row, top to bottom. Reassess at scope change, before publication and on unexpected access. If the risk is unclear, stop and ask the owner.
+Section 5 is the sole authority for task risk. Assess the whole task by its actual effects and credible failure consequences. Apply the first matching row, starting with High. A small project, a single file or splitting work across tasks or commits cannot lower the risk. Reassess before dispatch, when scope, access or effects change, and before publication. If consequences are unclear or no row fits, pause the affected action and ask the Product Owner to decide.
 
-| Trigger | Proposed route | Exit |
-| --- | --- | --- |
-| High · public disclosure, permissions, destructive actions, migrations or licensing | Explicit owner authorization and paired review by default. Direct dispatch requires a recorded owner exception. | Always require independent review of the fixed candidate and owner approval for acceptance. Stop on unclear rights or exposure. |
-| Low · isolated manual trial using only synthetic inputs in disposable local space, with no repository change, external effect, automation or shared contract change | Direct even for multiple trial files | Module Controller verifies the result separately and records the limits of the trial. |
-| Standard · multiple changed files, behavior change or shared contract | One Internal Reviewer paired with one Executor | Reviewer reports directly to the Module Controller for acceptance. |
-| Low · reversible local wording in a single file | Direct | Module Controller verifies in a separate context and records evidence. |
+Any of these effects triggers **High**.
 
-Count files across the task, even if split across commits. Creating four mock documents by hand in the isolated trial is Low. Adding those files to a repository is at least Standard. Publishing them is High. See [dispatch and exception authority](governance/ROLE_AND_PERMISSION_MODEL.md).
+- Real funds, trade execution or critical risk controls.
+- Compromising core data accuracy or integrity, or causing irreversible harm to core data.
+- Changing a critical algorithm whose failure could violate a material business invariant.
+- Affecting authentication, credentials, permissions or a security boundary.
+- Data migration, destructive operations or critical recovery procedures.
+- Open-source licensing, sensitive information disclosure or public delivery.
+- Any other material or irreversible external side effect.
+
+Judge criticality by what a failure could break. A routine calculation, database read or display alone does not establish High risk. Changing a displayed total that controls a real payment is High even if only one line changes.
+
+| First applicable condition | Task risk | Governance profile | Default dispatch and acceptance |
+| --- | --- | --- | --- |
+| Any High trigger above | High | Strict | Explicit owner authorization and paired review. Require independent review of the fixed candidate and final owner approval. Stop on unclear rights or exposure. |
+| Isolated manual trial using only synthetic inputs in disposable local space, with no repository change, external effect, automation or shared contract change | Low | Lite | Direct even for multiple trial files. Module Controller verifies separately and records trial limits. |
+| Multiple changed files, a behavior change or a shared contract change | Standard | Standard | One Internal Reviewer paired with one Executor. Reviewer reports directly to the Module Controller for acceptance. |
+| Reversible local wording in one file with no external effect, or an authorized routine read or display with no change, disclosure or external effect | Low | Lite | Direct. Module Controller verifies in a separate context and records evidence. |
+
+Project defaults are initial suggestions only. Select the [governance profile](#economy) from the task risk above. A recorded [owner route exception](governance/ROLE_AND_PERMISSION_MODEL.md#dispatch-rules) can change dispatch only. It cannot lower the rating, allow self-review or waive required independent review or final owner approval.
 
 For every formal phase, independent review and owner approval apply even when all underlying tasks were low risk. The present mandate permits screened publication to a work branch before that review. It does not authorize a merge or release.
 
@@ -194,7 +206,7 @@ Development Readiness Gate 用工作单中的几行即可表达。每行记适�
 | G3 工程与验证 | 始终核工程规范、输入边界、工具链和可复现检查。记录 OS、必要版本、隔离方法、验收正反例、预期、证据位置和失败处理 | 环境与目标不符、关键检查不可运行或结果不可判读 |
 | G4 数据和接口 | 持久化、共享字段或跨边界调用触发。核主键及约束、枚举、空值、精度、权限、幂等、失败语义、版本兼容与上下游消费者 | 数据真值无归属或破坏兼容而无迁移方案 |
 | G5 运行与恢复 | 写入共享或重要数据、迁移、生产变更触发。先验证备份、隔离恢复、关键约束及关联文件，定回滚阈值、操作者与回退窗口 | 只有备份存在或行数一致，无法证明恢复则禁止风险写入 |
-| G6 安全、授权和资源 | 始终核数据等级、权利、最小权限、角色独立性、风险路线、预算与终点。外发、真实资金、安装、访问商业资产各自匹配具体授权 | 任一必要权限、批准或硬预算缺失，停止相关动作 |
+| G6 安全、授权和资源 | 始终按[§5](#5-how-much-process-is-enough)核定本任务风险、治理配置和调度路线。核数据等级、权利、最小权限、角色独立性、预算与终点。外发、真实资金、安装、访问商业资产各自匹配具体授权 | 风险不明时暂停相关操作并请产品负责人裁决。任一必要权限、批准或硬预算缺失，停止相关动作 |
 
 总控先筛选触发项，再核所有必需项。适用项全部有有效证据且人工确认目标、边界、核心设计、技术基线及授权后，才允许清单中的动作。记录允许的任务、路径、期限和排除项。发现证据失效立即重算受影响部分。保持只读调查与其他已授权切片可继续。就绪、已派发、测试通过、独审通过、签收、合并、部署和发布分别记账。
 
@@ -202,17 +214,17 @@ Development Readiness Gate 用工作单中的几行即可表达。每行记适�
 
 ## Economy
 
-### 先看实际风险，再定开销
+### 按治理配置分配资源
 
-沿用第 5 节从上到下首项命中的规则。项目默认配置只预填材料和预算建议。任务先判高风险，继而判断纯本地试验，再看多文件、行为或共享契约，最后判断单文件可逆措辞。按整项任务计算，拆提交不能降级。无法判定时请求负责人厘清。外发、变更权限或准备进入真实环境前重算。
+任务风险等级（Low、Standard、High）和对应治理配置（Lite、Standard、Strict）统一由[§5](#5-how-much-process-is-enough)确定。项目默认配置仅供初始建议。按本次核定的配置安排材料、审核和预算。
 
-| 配置 | 场景与路由 | 最少保留什么 | 可以省去什么 |
+| 配置 | 审核要求 | 最少保留什么 | 可以省去什么 |
 | --- | --- | --- | --- |
-| Lite · Low | 个人站点或小工具的单处可逆文案，或完全隔离、人工、无自动化、无仓库及契约变化、无外部效果的合成试验。模块总控直派执行 | 一张工作单的目标、边界、版本、验收与回退。总控在独立上下文复核并留结果 | 无关领域材料、额外内审席位、无关平台复跑 |
-| Standard | 常规商业模块、多文件入库、行为或共享契约变化。模块总控 → 配对内审 → 执行，沿原路返回 | 受影响对照行、依赖、正反例、目标环境、差异与复验。总控核收 | 其他模块全文、无关端到端重测、重复签同一范围 |
-| Strict · High | 资金、核心数据、安全权限、关键算法、迁移、破坏性动作、许可与公开交付等。先核显式授权，默认配对，独立审核固定候选 | 影响分析、写前必要独审、隔离证明、适用的恢复证据、全范围必要检查与人工放行 | 只省无关上下文和已证明可复用的重复劳动 |
+| Lite | 直派后由模块总控在独立上下文复核并留结果 | 一张工作单的目标、边界、版本、验收与回退 | 无关领域材料、额外内审席位、无关平台复跑 |
+| Standard | 配对内审复验，模块总控核收 | 受影响对照行、依赖、正反例、目标环境、差异与复验 | 其他模块全文、无关端到端重测、重复签同一范围 |
+| Strict | 先核显式授权，默认配对，固定候选独审，负责人最终签批 | 影响分析、写前必要独审、隔离证明、适用的恢复证据、全范围必要检查与人工放行 | 只省无关上下文和已证明可复用的重复劳动 |
 
-同一小工具的四文件纯手工试验可用 Lite，四文件入库至少 Standard，公开交付 Strict。大型系统单处无业务影响的本地文案也可 Lite。只有负责人能在派发前批准有期限、有理由且指明验收者的路线例外。不能豁免实际隔离、高风险独审、阶段独审或最终签批。内审缺席时模块总控亲自核范围、复验和记录缺口，缺少独立验收环境则不能签收。
+路线例外和省略内审时的验收责任遵循[角色调度规则](governance/ROLE_AND_PERMISSION_MODEL.md#dispatch-rules)。
 
 ### 预算从第一轮开始
 

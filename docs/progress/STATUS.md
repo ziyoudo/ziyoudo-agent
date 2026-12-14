@@ -1,6 +1,6 @@
 # Ziyoudo Forge · Status and handoff
 
-**WAIT_REVIEW** · ZF-EVOLUTION-001 v1.0 · 2026-12-14 · [Repository](https://github.com/ziyoudo/ziyoudo-forge) · `work/ZF-EVOLUTION-001`
+**WAIT_REVIEW** · ZF-EVOLUTION-001-R1 v1.0 · 2026-12-14 · [PR #2](https://github.com/ziyoudo/ziyoudo-forge/pull/2) · `work/ZF-EVOLUTION-001`
 
 [Charter](../PROJECT_CHARTER.md) · [Inventory](../research/EXTRACTION_INVENTORY.md) · [Architecture](../ARCHITECTURE.md) · [Roadmap](../ROADMAP.md) · [Review procedure](../governance/PROCESS.md)
 
@@ -16,9 +16,26 @@ The repository was renamed in place from `ziyoudo/ziyoudo-agent` to `ziyoudo/ziy
 
 Use ZF for new assignments. The existing [Phase 1 proposal](plans/ZA-BOOTSTRAP-001-plan.md) retains its historical ID. This task supplies design documents only.
 
-## Handoff for independent review
+## R1 · ZF-IR-01 targeted review
 
-Read the fixed full head SHA and package receipts in the [evolution pull request](https://github.com/ziyoudo/ziyoudo-forge/pulls?q=is%3Apr+head%3Awork%2FZF-EVOLUTION-001). Confirm both the base above and the exact head before review. Stop on a mismatch. The candidate cannot embed its own commit ID.
+ZF-EVOLUTION-001-IR-01 returned REWORK for `1a9743698769695131a7702ccd39807b32579ba0`. Only WP-05 is reopened. WP-01–04 and WP-06–07 passed their original review. R1 covers risk classification, affected references and this handoff. The original seven commits remain intact.
+
+Previously a single-file change to a critical financial control could match Standard under §5 and Strict under Economy. [§5](../ARCHITECTURE.md#5-how-much-process-is-enough) now assigns the risk, profile and default route. [G6](../ARCHITECTURE.md#readiness), [Economy](../ARCHITECTURE.md#economy) and [dispatch](../governance/ROLE_AND_PERMISSION_MODEL.md#dispatch-rules) refer to that decision. Verify the twelve cases from all four entry points and challenge a High route exception. The PR records the exact R1 SHA, case results and checks. Return a verdict for this correction only.
+
+### Deferred items from IR-01
+
+Non-blocking suggestions only. No implementation or start approval.
+
+- ZF-INFO-01 · Physical directory and workspace migration when safe rebinding is supported.
+- ZF-INFO-02 · Model, reasoning effort and resource budget fields in the task form.
+- ZF-INFO-03 · Complete synthetic Grill-me requirements interview.
+- ZF-INFO-04 · Separate exploratory Demo permission from formal development authority.
+- ZF-INFO-05 · English coverage of the added lifecycle guidance.
+- ZF-INFO-06 · Measure actual cost and quality of selective versus full reading.
+
+## Original evolution handoff · historical scope
+
+The seven receipts and original scope below refer to the [pre-R1 candidate](https://github.com/ziyoudo/ziyoudo-forge/tree/1a9743698769695131a7702ccd39807b32579ba0).
 
 | Package | Evidence and proposed transfer | Remote readback before the next package |
 | --- | --- | --- |
@@ -28,13 +45,16 @@ Read the fixed full head SHA and package receipts in the [evolution pull request
 | WP-04 | [Interview, advisory role and eight skills](../ARCHITECTURE.md#discovery) | `ce0c09d4b29472eeeb340f041401b8f698868a5e` |
 | WP-05 | [Risk and resource limits](../ARCHITECTURE.md#economy) | `8f0a5669ec67fcdc77a3dc5a9dee02aa2e21e193` |
 | WP-06 | [Readiness and authority](../ARCHITECTURE.md#readiness) | `5510dc8db7957e4565b11234b472e7570ea3148f` |
-| WP-07 | [Roadmap and B1–B5](../ROADMAP.md) · Four output files retained. No templates or product code. | Final SHA and checks in the PR |
+| WP-07 | [Roadmap and B1–B5](../ROADMAP.md) · Four output files retained. No templates or product code. | `1a9743698769695131a7702ccd39807b32579ba0` |
 
 **Scope** · Eight existing files only. Both READMEs, AGENTS, charter, inventory, architecture, roadmap and this status record. Earlier plans, handoff, governance files, tests, checker, paths and license retained. Original abstractions and invented examples only. No private source content or new dependencies. No integration test, runtime, installation, product trial or claimed savings.
 
-**Reproduction** · From a clean checkout of the head, compare the eight paths, inspect the diff and verify the candidate against the remote. Use the [publication procedure](../../CONTRIBUTING.md) and run the following.
+## Reproduction
+
+Verify the fixed PR head against the remote. Stop on a mismatch. Inspect the four R1 paths against the pre-R1 candidate and run the [publication checks](../../CONTRIBUTING.md) across the entire branch from main.
 
 ```sh
+git diff --name-status 1a9743698769695131a7702ccd39807b32579ba0 HEAD
 git diff --check efd4dd68fa2ab27ae52e6a4052b1d14259a93535 HEAD
 git diff --name-status efd4dd68fa2ab27ae52e6a4052b1d14259a93535 HEAD
 python3 -B tests/test_public.py -v
@@ -45,6 +65,4 @@ git fsck --full
 
 During WP-01 the first test run inherited the intended commit identity, overriding synthetic identities. Ten assertions failed. Publication stopped. Running tests before setting the commit identity restored all twelve passes without changing the checker or tests. Review links, privacy, provenance, permissions and licensing separately. Heuristics cannot establish rights or complete coverage.
 
-**Review request** · Follow one user result to a failing test and back. Compare a mature blueprint with an unresolved demo. Challenge Lite on a public change, reuse of outdated evidence and a recovery without a valid grant. Check skill dependencies against their pinned entries and preserve the original B1 and A7 gates. Report the task, full SHA, evidence, limitations and independent verdict separately. The Product Owner decides acceptance and any next authorization.
-
-**中文交接**　前一阶段已签收并合并。本次仅送审更名、经验提炼、四体系、需求确认、治理裁剪和下一阶段方案。宿主工作区仍需旧实体路径。保留兼容入口，待宿主可安全重绑后再迁移。新方案尚未签收，未授权合并演进分支或启动 Phase 1。
+**中文交接**　本次只复验 ZF-IR-01 风险分类、引用与反例。六条建议仅登记。未授权合并 PR #2 或启动 Phase 1。

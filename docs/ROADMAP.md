@@ -2,7 +2,7 @@
 
 **From Idea to Software.**　Phase 0 is accepted and merged. ZF-EVOLUTION-001 proposes a path from product discovery to operations. Every implementation phase needs its own grant. Start with a manual four-file handoff. Add an offline tool only after the manual trial succeeds. Preserve the original phase sequence and measure usefulness at each exit.
 
-[Lifecycle and entry points](ARCHITECTURE.md#entry) · [Interview and skills](ARCHITECTURE.md#discovery) · [Readiness](ARCHITECTURE.md#readiness) · [Review and budgets](ARCHITECTURE.md#economy) · [Current authority](progress/STATUS.md)
+[Lifecycle and entry points](ARCHITECTURE.md#entry) · [Interview and skills](ARCHITECTURE.md#discovery) · [Readiness](ARCHITECTURE.md#readiness) · [Task risk](ARCHITECTURE.md#5-how-much-process-is-enough) · [Review and budgets](ARCHITECTURE.md#economy) · [Current authority](progress/STATUS.md)
 
 ## 用户如何开始
 
