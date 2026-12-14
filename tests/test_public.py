@@ -1,4 +1,5 @@
 """Synthetic fixtures only. Each test uses its own disposable Git repository."""
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -126,6 +127,64 @@ class PublicCheckTest(unittest.TestCase):
         self.check()
         self.git("commit", "-qm", "Document authentication and API key handling")
         self.check(self.base)
+
+    def check_both_modes(self, case, sample, error):
+        base = self.git("rev-parse", "HEAD").strip()
+        self.stage("README.md", sample)
+        with self.subTest(case=case, mode="index"):
+            self.check(error=error)
+        self.git("commit", "-qm", "fixture")
+        self.stage("README.md", "clean")
+        self.git("commit", "-qm", "remove fixture")
+        with self.subTest(case=case, mode="history"):
+            self.check(base, error=error)
+
+    def test_yaml_blank_lines(self):
+        for case, sample in [
+            ("blank", "token" + ":\n\n  synthetic-value"),
+            ("indented", "  password" + ":  \n    \n\n    'two words synthetic-value'"),
+            ("crlf", "api_key" + ":\r\n  \r\n    synthetic-value"),
+            ("block", "secret" + ": >-\n\n  synthetic-value"),
+            ("json", '{"token"' + ':\n\n  "synthetic-value"}'),
+        ]:
+            self.check_both_modes(case, sample, "assignment")
+        self.check_both_modes("empty field", "token" + ":\n\nmode: preview\n", None)
+        self.check_both_modes("guide", "The token field is optional.\n\nSet it locally.", None)
+
+    def test_bearer_documentation_and_headers(self):
+        self.check_both_modes("prose", "Bearer credentials are not stored in Git.", None)
+        self.check_both_modes("guidance", "Bearer credentials must be protected.", None)
+        self.check_both_modes("header", "Authorization" + ": Bearer " + "synthetic-value",
+                              "authorization")
+        self.check_both_modes("explicit", "Authorization" + ": Bearer " + "credentials",
+                              "authorization")
+        self.check_both_modes("ambiguous", "Bearer " + "synthetic-value", "authorization")
+
+    def test_full_git_identity(self):
+        domain = "users.noreply.github.com"
+        for role in ("author", "committer"):
+            for case, address in [
+                ("empty", ""),
+                ("no domain", "synthetic-value"),
+                ("local", "synthetic-value" + "@localhost"),
+                ("no user", "@" + domain),
+                ("space", "synthetic-value user@" + domain),
+                ("extra separator", "synthetic-value@@" + domain),
+                ("suffix", "synthetic-value@" + domain + ".example.org"),
+                ("legacy", "synthetic-value@" + domain),
+                ("numeric", "123+synthetic-value@" + domain.upper()),
+            ]:
+                base = self.git("rev-parse", "HEAD").strip()
+                # An empty config override falls back to user.email. The environment preserves it.
+                env = dict(os.environ, **{f"GIT_{role.upper()}_EMAIL": address})
+                subprocess.run(["git", "commit", "--allow-empty", "-qm", "fixture"],
+                               cwd=self.root, env=env, check=True)
+                field = "%ae" if role == "author" else "%ce"
+                self.assertTrue(self.git("show", "-s", "--format=" + field).rstrip("\n") == address)
+                self.git("commit", "--allow-empty", "-qm", "clean tip")
+                with self.subTest(role=role, case=case):
+                    error = None if case in ("legacy", "numeric") else role + " email"
+                    self.check(base, error=error)
 
 
 if __name__ == "__main__":

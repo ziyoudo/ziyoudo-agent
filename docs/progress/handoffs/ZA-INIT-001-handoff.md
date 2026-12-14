@@ -2,9 +2,25 @@
 
 [Plan, branch and baseline](../plans/ZA-INIT-001-plan.md) · [Current status](../STATUS.md)
 
-**WAIT_REVIEW** · Ziyoudo Agent · ZA-INIT-001-R1 v1.0 · [Repository](https://github.com/ziyoudo/ziyoudo-agent) · `work/ZA-INIT-001`
+**WAIT_REVIEW** · Ziyoudo Agent · ZA-INIT-001-R2 v1.0 · [Repository](https://github.com/ziyoudo/ziyoudo-agent) · `work/ZA-INIT-001`
 
-The [review request in PR #1](https://github.com/ziyoudo/ziyoudo-agent/pull/1) completes this handoff with the full R1 candidate SHA, line references, readback and final results. Compare the explicit candidate with the PR head. Disregard any synthetic merge commit. Base main is `fecff840c9234925f5b8b031f6bbff16cf8ad80b`. The reviewer must stop if the candidate cannot be verified.
+The [review request in PR #1](https://github.com/ziyoudo/ziyoudo-agent/pull/1) completes this handoff with the full R2 candidate SHA, line references, readback and final results. Compare the explicit candidate with the PR head. Disregard any synthetic merge commit. Base main is `fecff840c9234925f5b8b031f6bbff16cf8ad80b`. The reviewer must stop if the candidate cannot be verified.
+
+## R2 · Security corrections after ZA-INIT-001-R1-IR-02
+
+R1 at `9513bb755ada1750ca4bb00afa08ce7f061b2c91` received REWORK. The prior review accepted IR-03 through IR-05 and the limited communication trial. Only the checker, tests, status and this handoff changed. Earlier entries below are historical.
+
+| Finding | R1 with the new tests | R2 executor results |
+| --- | --- | --- |
+| R1-F01 | Ten missed values across the index and intermediate commits | Five sensitive configurations rejected and two benign examples accepted in both modes. Covers blank lines, indentation, LF, CRLF, blocks and quoted JSON. |
+| R1-F02 | Four false alarms across the same two modes | Two prose examples accepted. Explicit headers and ambiguous token-like material still blocked in both modes. |
+| R1-F03 | Twelve invalid identities accepted. Two suffix cases already blocked by a generic content warning. | For each of author and committer, seven invalid fields rejected with role-specific redacted errors and two valid forms accepted. Tests verify the stored field, including empty addresses. |
+
+### Publication boundary
+
+- **Deterministic** · Check paths, modes and full recorded author and committer email fields on every outgoing commit. Accept only the permitted GitHub noreply format. This establishes format, not account ownership. Verify the full base and candidate SHAs and compare the changed paths to the exact owner grant separately before pushing.
+- **Heuristic** · Inspect content, names and messages for credentials, email addresses and private paths. This is a limited text scan. YAML and natural language can be ambiguous. Review flagged material privately. Consider an established scanner in a future reviewed task if justified.
+- **Manual** · Inspect business sensitivity, copyright, third-party permissions and contextual disclosure before publication. No dependency or path was added.
 
 ## R1 · Corrections after ZA-INIT-001-IR-01
 
@@ -96,12 +112,12 @@ python3 scripts/check_public.py --complete
 python3 scripts/check_public.py fecff840c9234925f5b8b031f6bbff16cf8ad80b --complete
 ```
 
-The executor ran on macOS with Git 2.50.1 and Python 3.14.2. The original six tests passed before correction. The expanded suite exposed 28 failures on the original scanner (12 credential cases, 15 email cases and one documentation false positive). All nine tests passed after correction. Expected results are 19 changed files against main, 20 tracked files including LICENSE, no whitespace errors and successful scanning of each outgoing snapshot. Actual final observations are attached to PR #1. The checker is heuristic and requires manual review. Broad credential coverage, access enforcement, a live adapter and other operating systems remain unverified.
+The executor ran on macOS with Git 2.50.1 and Python 3.14.2. All nine existing tests passed on R1. The three new test methods exposed 28 failing assertions on R1, including two checks for role-specific diagnostics. All twelve tests passed on R2. Expected results are 19 changed files against main, 20 tracked files including LICENSE, no whitespace errors and successful scanning of each outgoing snapshot. Actual final observations are attached to PR #1. Other operating systems, exhaustive credential detection and account ownership remain unverified.
 
 ## Independent review requested
 
-Review the fixed SHA in a separate read-only context. Verify the public boundary and unchanged license, challenge the data and rights claims, test an intermediate change, trace both assignment routes and check that the proposal cannot authorize Phase 1. Return findings with locations and reproduction steps, evidence limits and one verdict from the [process](../../governance/PROCESS.md).
+Review the pinned R2 SHA read-only. Retest R1-F01 through R1-F03 in isolation, including a clean tip after a problematic commit and independent changes to each identity. Check output redaction, unchanged paths and LICENSE. Return the task ID, full SHA, evidence, gaps and one verdict from the [process](../../governance/PROCESS.md).
 
-The R1 verdict and owner acceptance remain pending. The owner should decide on the proposed architecture and licensing boundary after review. If accepted, consider authorizing the smallest manual bootstrap trial separately. Keep main and Phase 1 closed until those decisions.
+The R2 verdict and owner acceptance remain pending. A receipt is not a verdict. Only the owner may approve closure, merge or a separate Phase 1 start.
 
-**中文交接**　最终 SHA 与实测结果以 PR #1 记录为准。请在独立上下文只读复验，重点核对公开边界、角色权限、证据分级与下一阶段授权。未签收，未合并。
+**中文交接**　最终 SHA 与实测结果以 PR #1 记录为准。本轮仅复验三项安全问题。未签收，未合并，未启动 Phase 1。

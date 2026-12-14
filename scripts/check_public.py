@@ -18,12 +18,14 @@ RULES = {
     "credential": r"(?:gh[pousr]_|github_pat_|mp[ic]_|sk-|xox[baprs]-|AKIA|ASIA)[\w-]{12,}",
     "assignment": (
         r"""(?:api[_-]?key|token|password|passwd|secret)["']?[ \t]*[:=][ \t]*"""
-        r"""(?:(?:[|>][-+]?[ \t]*)?\r?\n[ \t]*)?"""
+        # Skip blank lines without treating the next top-level YAML key as a value.
+        r"(?:(?:[|>][-+]?[ \t]*)?\r?\n(?:[ \t]*\r?\n)*(?![\w.-]+:(?:\s|$))[ \t]*)?"
         r"""(?:"[^"\r\n]+"|'[^'\r\n]+'|[^\s"'<>]{4,})"""
     ),
     "authorization": (
         r"""authorization["']?\s*[:=]\s*["']?(?:basic|bearer|token)\s+[\w./+=-]{4,}"""
-        r"|bearer[ \t]+(?!authentication(?:\s|$))[\w./+=-]{8,}|://[^/\s]+:[^/\s]+@"
+        r"|bearer[ \t]+(?!authentication(?:\s|$)|credentials[ \t]+(?:are|must|should|can)\b)"
+        r"[\w./+=-]{8,}|://[^/\s]+:[^/\s]+@"
     ),
     "local path": r"(?:/(?:Users|Volumes|home|private/var)/|[a-z]:[\\/]Users[\\/])",
     "private network": r"\b(?:(?:10|127)\.\d+|192\.168|172\.(?:1[6-9]|2\d|3[01]))\.\d+\.\d+\b",
@@ -48,6 +50,17 @@ def scan(label, data):
                 continue
             number = text.count("\n", 0, match.start()) + 1
             sys.exit(f"{label}:{number}: {kind} (value withheld)")
+
+
+def check_commit(tree):
+    # Lowercase Git placeholders read the recorded addresses without mailmap rewriting.
+    fields = git("show", "-s", "--no-show-signature", "--format=%ae%x00%ce%x00%an%n%cn%n%B", tree)
+    author, committer, text = fields.split(b"\0", 2)
+    for role, email in (("author", author), ("committer", committer)):
+        if not re.fullmatch(rb"(?:[0-9]+\+)?[a-z0-9]+(?:[-_][a-z0-9]+)*(?:\[bot\])?"
+                            rb"@users\.noreply\.github\.com", email, re.I):
+            sys.exit(f"{tree}: invalid {role} email (value withheld)")
+    scan(tree, text)
 
 
 def check(tree, seen):
@@ -85,7 +98,7 @@ def main():
     seen = set()
     for tree in trees:
         if tree:
-            scan(tree, git("show", "-s", "--format=%an %ae%n%cn %ce%n%B", tree))
+            check_commit(tree)
         paths = check(tree, seen)
     if args.complete and paths != ALLOWED:
         sys.exit("Missing Phase 0 files: " + ", ".join(sorted(ALLOWED - paths)))
