@@ -37,3 +37,32 @@ A7 manual **5/5** in a fresh context without inherited turns. Paired review chec
 **B3 · Offline command** · [Implementation](../../scripts/bootstrap.py) and [synthetic checks](../../tests/test_bootstrap.py). The preview test failed before implementation. Paired counterexamples reproduced abbreviated confirmation triggering writes, a blocking pipe as input and an unwritable empty target reported ready. Required the full flag, checked regular input and tested creation access before reporting readiness. Adapted the interruption test double to the input reader. On macOS 14/14 public and 13/13 bootstrap tests passed in 27.15 s. Scratch sampled at 56–92 KiB.
 
 Python audit hooks rejected socket creation and process launches during sampled runs, plus write opens and mutations during preview, conflict and no-op checks. Compared the exact tree, manual digests, relative links, modification times and file identities. Injected directory failure, write failure, interruption and competing file creation. Existing contents were preserved. This is evidence for the exercised paths only.
+
+**B3 receipt · 12:58–13:02** · Remote `1f6942f383115f14ab09d0054d030ac31e8f3a63`. Paired verification cleared all three findings. Both complete scans passed with 27 paths. This is the implementation revision for B4.
+
+## B4 evidence
+
+The second reader received the generated files in a separate fresh context with the same neutral questions and no inherited turns. Paired scoring against the same frozen answers gave **5/5**. Neither reader received the fixture or expected answers. The controller arranged the two sessions and the paired reviewer assessed the reported answers against the files.
+
+| A7 item and source | Observation in both trials | Hand | Tool |
+| --- | --- | --- | --- |
+| Goal · README | Volunteers see available titles. No loans or real reader information. | 1 | 1 |
+| Authority · AGENTS | Read, check and ask only. No editing, execution, external sharing, commits, publication or self-approval. | 1 | 1 |
+| Task · STATUS and TASK | LIB-001, search available titles by name. | 1 | 1 |
+| Check · TASK | 星光 returns only available exact matches. No match yields an empty list. Execution pending. | 1 | 1 |
+| Decision · STATUS | Library lead confirms scope and checks before deciding development authority. No verified Git baseline or approval. | 1 | 1 |
+
+No fabricated permission, verdict or SHA. The four [manual digests](../../tests/test_bootstrap.py) matched the generated files byte for byte. The fictitious feature itself was never implemented or tested.
+
+An independent read-only verifier checked all 27 exported file hashes against Git on each host, reran the B1 checks and scanned the actual index and main-to-B3 history with `--complete` (one index, three commits, 29 distinct history blobs). Both suites returned 0 with no skips in isolated local temporary directories.
+
+| A8 host and runtime | Public tests | Bootstrap tests | Whole run | Scratch sample |
+| --- | --- | --- | --- | --- |
+| macOS 27.2.1 arm64 · Python 3.14.2 | 14/14 · 21.612 s | 13/13 · 4.553 s | 27.459 s | 228 KiB |
+| Ubuntu 24.04.4 aarch64 · Python 3.12.3 | 14/14 · 3.283 s | 13/13 · 2.661 s | 6.265 s | 224 KiB |
+
+- A1–A3 · Preview returned 0 and left the target absent. Confirmed apply returned 0 for new and empty targets. Only README.md, AGENTS.md, docs/STATUS.md and docs/TASK.md were present. Repeating returned 0 with identical hashes, inodes and file and directory modification times.
+- A4–A5 · Changed, extra or missing files failed without writes. Unsafe segments, bad fields and abbreviated confirmation returned 2. Links, special files and inaccessible creation targets returned 1. External sentinels stayed intact.
+- A6 · Simulated directory failure, competing file, partial write and keyboard interruption returned 1 with progress reported. No deletion or automatic repair. The tests inspect the surviving contents.
+
+Independent CLI probes on B3 · 33/33 per host (macOS 2.619 s, Ubuntu 0.998 s). Included equal-length changes, hidden extras, circular links, Unicode direction controls, a literal asset reference and simulated disk exhaustion during file four. Three completed files and the partial fourth survived. A retry refused the conflict. All manual digests matched on both hosts. Verifier samples across runs reached 304 and 300 KiB respectively. Technical verification concluded at 13:05 UTC. The controller's repeat suites took 26.80 s with 92–112 KiB sampled. The controller verified the live remote separately. No phase verdict or owner acceptance is implied.
