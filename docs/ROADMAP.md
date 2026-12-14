@@ -1,18 +1,67 @@
-# Roadmap
+# Ziyoudo Forge · Roadmap
 
-Only Phase 0 is authorized. Later milestones are proposals. Each needs a separate start decision. A phase closes only after its deliverables, reproducible checks, readable remote revision, independent PASS and owner approval are recorded.
+**From Idea to Software.**　Phase 0 is accepted and merged. ZF-EVOLUTION-001 proposes a path from product discovery to operations. Every implementation phase needs its own grant. Start with a manual four-file handoff. Add an offline tool only after the manual trial succeeds. Preserve the original phase sequence and measure usefulness at each exit.
 
-| Phase | Smallest useful outcome | Evidence to request |
+[Lifecycle and entry points](ARCHITECTURE.md#entry) · [Interview and skills](ARCHITECTURE.md#discovery) · [Readiness](ARCHITECTURE.md#readiness) · [Task risk](ARCHITECTURE.md#5-how-much-process-is-enough) · [Review and budgets](ARCHITECTURE.md#economy) · [Current authority](progress/STATUS.md)
+
+## 用户如何开始
+
+拿一件真实想做的事，按入口表找最早缺失的有效证据。在已有工作单或空白纸上填四行，先走通一条最小结果。第一次使用无需账号、调度平台、安装技能或创建远程仓库。
+
+1. **目标**　写用户、触发条件、可观察结果和本次明确不做的事。链接已有决定，标记冲突。没有蓝图时用深访补齐，有蓝图时只补缺口。
+2. **基线**　列已有版本、依赖、受影响对象、允许和禁止的动作。新建项目未提交时如实写明。记录负责人、权限截止点和可用预算。
+3. **验收**　给一个成功例和一个必须失败的例子。为它们标需求号、任务号、命中的就绪项和检查方法。复杂项目补对照行与回退条件。
+4. **交棒**　记录未决问题及决策人。把同一任务交给新读者核对五项。达到就绪且明确授权后，才由 AI 连续实施、自检、独审、整改、同步和回读。各动作仍限于原授权。
+
+**示例**　虚构的图书角只有详情页 Demo。负责人希望避免重复预约，尚未决定是否允许排队。先标记按钮使用模拟数据，再对照 [R1 与 A2](ARCHITECTURE.md#entry) 找到冲突。此时可整理场景，不能选定排队语义。决定后把并发结果、数据唯一约束和越权反例放到同一工作单。依赖齐备前可以独立编写已获准的术语说明。
+
+## 分段交付与退出条件
+
+| 阶段 | 用户可用的最小成果 | 交付证据与下一道决定 |
 | --- | --- | --- |
-| 0 · Foundation | Charter, architecture, publication rules, research and next plan | Review one fixed public revision of this project |
-| 1 · Bootstrap | Minimal project template and local initialization path | Fresh handoff, offline creation, repeat and conflict tests |
-| 2 · Organization | Optional roles, assignments and grants | Accept a valid assignment and reject a conflicting one |
-| 3 · Workflows | Risk-selected routes with human escalation | Walk both review routes and stop a stale transition |
-| 4 · Audit | Review records and evidence checks | Reproduce a verdict, then reject it for a new revision |
-| 5 · Multica | Optional adapter trial with rights and environment clearance | Demonstrate scoped reads and rejection cases in isolation |
-| 6 · Candidate | Reproducible synthetic demonstration, bilingual docs, tests and release process | Independent clean setup, CI evidence and candidate release decision |
-| 7 · Ecosystem | Another adapter and sustainable contributions | Repeat the same task without changing the core contract |
+| 0 · 基础 | 既有治理、角色、固定版本复验、公开检查 | [PR #1](https://github.com/ziyoudo/ziyoudo-forge/pull/1) 已合并。原证据冻结 |
+| 演进提案 · 当前 | 一套能判断从哪开始、问什么和何时可开工的规范 | 固定版本独审和负责人裁决。通过也不自动启动下一阶段 |
+| 1 · 初始化 | 可人工使用的四文件项目入口，然后验证最小离线工具 | 手工和工具输出分别通过接手测试、冲突与离线验收。决定是否需要更多自动化 |
+| 2 · 组织和就绪 | 可选角色、单一写入者、范围和就绪检查表 | 一条允许的委派，一条越权或重复配对拒绝，一项过期授权阻断。验证已有项目只补缺口 |
+| 3 · 工作流 | 风险选路、依赖批次与暂停恢复，先用表单走通 | 直派和配对均完成一次交接。变更业务假设只冻结受影响切片，迟到消息不重复生效 |
+| 4 · 审核与资源 | 需求到验收的反查、差异复审、证据复用及预算对照 | 换环境使旧证据失效，换 SHA 使旧裁决失效。先证质量等价，再报告可观测成本 |
+| 5 · 可选平台 | 经许可后先手工映射一条合成工单，再只读对照 Multica | 不同端核同一对象，验证拒绝及只读隔离。写入、自动派发、停止和回执另批 |
+| 6 · 候选交付 | 可复现的合成示例、双语入口、CI、发布和恢复说明 | 新环境独立复跑，检查实际运行版本、回退及运维责任，负责人单独批准发布 |
+| 7 · 生态 | 第二个平台或合格的按需技能，外部贡献流程 | 不改核心契约重做同一任务，能撤销适配并回到人工方式 |
 
-Keep manual operation available across milestones. Move a capability earlier only through an approved change to the plan. Product usefulness and verifiable use take priority over program applications and engagement counts.
+各阶段先用人可读的规范证明价值。流程未落地前，只能报告设计或模拟结果。存在真实跨任务查询、冲突或恢复失败，且轻量方案无法解决时，再评估新存储或运行时。
 
-**中文路线**　立项与治理 → 初始化 → 组织权限 → 工作流 → 独立审核 → 首个平台适配 → 候选发布 → 多平台生态。当前只批准第一项。
+## Phase 1 最小实施计划 · 未开工
+
+[原四文件试验](progress/plans/ZA-BOOTSTRAP-001-plan.md)的历史编号、B1–B5 顺序、A1–A8 和一票失败规则全部保留。原案中的 Phase 0 条件已经满足。仍需负责人另发 ZF 前缀任务，给出届时真实 main、角色、授权路径、环境、预算和终点。不得把本次演进基线预填为未来基线。
+
+| 包 | 依赖、负责人及动作 | 退出测试与失败处置 |
+| --- | --- | --- |
+| B1 | 获准后由模块总控与负责人确定字段、目标边界、语言和精确仓库路径。区分模板、夹具、工具、测试和用户生成路径 | **任何模板暂存前**先授权、实施并独立验证规则。隔离仓库覆盖允许路径、近似路径、越界、暂存、中间历史及末态缺件。记录规则 SHA。未过不得进入 B2 |
+| B2 | B1 通过后，执行者用合成输入手工制作四文件，另一名新读者仅凭输出作答 | A7 五项全对。答错先改文档，不用工具掩盖歧义 |
+| B3 | B2 通过且技术选择获准，执行者实现本地预览与明确应用两步 | 对照人工基准做 A1–A6。冲突零改写，重复执行不写，意外中断列出部分结果并停下，禁止自动删除 |
+| B4 | 不同上下文复核既有白名单变更，在两种批准的操作系统重跑 | A1–A8，手工和工具各有独立 A7 记录。列明未测平台及缺口。路径变化返回 B1 |
+| B5 | 固定远端候选交独审，结果交负责人 | 判定只绑定该版本。阶段签收、合并、发布和下一阶段授权分开 |
+
+| 目标项目文件 | 最小内容 | 如何渐进扩展而不增加文件 |
+| --- | --- | --- |
+| `README.md` | 项目、用户、期望结果、入口 | 已有蓝图时指向权威版本 |
+| `AGENTS.md` | 权限、禁区、阅读顺序 | 按风险引用必要角色和规范 |
+| `docs/STATUS.md` | 当前任务、未决项、责任人、下一步 | 恢复项目加版本差异和上次回执 |
+| `docs/TASK.md` | ID、范围、正反例、验收、未授权状态 | 复杂任务加入一条字段对照、适用门禁和预算 |
+
+A7 先封存合成题目的标准答案。新读者指出目标、许可和禁止事项、任务及精确编号、可操作的验收条件、下一决策者和实际授权状态。逐项给证据，必须 5/5。虚构权限、批准或 SHA 立即整项失败。
+
+第一阶段只向新目录、空目录或可证明完全相同的结果应用。对已有项目先人工映射四种职责，已有对应材料就直接引用。自动补写、合并和覆盖均不在 B3。若试验表明确有重复劳动，后续先评估只读差距预览。七种入口共用同一判断规则，禁止为每种入口维护一套生成器。
+
+## 平台选择与决定权
+
+| 建议 | 替代方案与影响 | 何时重评 |
+| --- | --- | --- |
+| Forge 自有需求追踪、就绪、授权、风险路由、验收和交接语义，先用 Markdown 和 Git | 一开始引入数据库和常驻服务会增加权限、备份和维护成本 | 同一记录反复引发解释分歧、遗漏并发变更或审计无法复原 |
+| 倾向先评估标准库脚本，保留纯手工路径 | 独立二进制降低解释器要求，同时增加多平台构建与签发成本 | B1 比较实测环境可用性、分发代价和维护责任 |
+| 深访先验证人工主持流程，再核准固定版本的最小 Skill 组合 | 整包安装可能引入自动更新、工作区写入、外发及额外上下文 | [等效验收](ARCHITECTURE.md#discovery)和权限试验通过后再选 |
+| 复用 Git 托管、CI、平台权限、专业安全扫描、备份及运行监督 | 自建调度或扫描平台会引入独立维护负担。保留现有确定性检查、有限启发式和人工审核 | 仅在可复现缺口出现时评估成熟工具或小型适配层 |
+| 保留固定协调和执行窗口，人工核对任务、动作、版本与回执 | 自动双向通信需独立验证身份、隔离、去重、权限、失败重试和可中止性 | 人工路径出现有证据的瓶颈且平台准入通过后另立试验 |
+
+负责人决定重大产品和技术方向、商业资产、真实资金、权限、阶段与发布。一般实现细节和原范围返工按已签批次继续。此次仅请求审核方案，未授予实施权。

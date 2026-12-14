@@ -1,6 +1,10 @@
-# Project charter
+# Ziyoudo Forge · Project charter
 
-**Mandate** · ZA-INIT-001 v1.0 · Phase 0 authorized by the Product Owner. Codex executes. ChatGPT reviews in an independent context. These are assignments for this task. Other projects choose their own people, tools and models.
+**Founding mandate** · ZA-INIT-001 v1.0 · Phase 0 authorized by the Product Owner. Codex executes. ChatGPT reviews in an independent context. These are assignments for this task. Other projects choose their own people, tools and models.
+
+## From Idea to Software.
+
+ZF-EVOLUTION-001 v1.0 extends the purpose to the full software lifecycle. People decide the product, boundaries and critical design. AI helps find gaps, prepares testable contracts and works autonomously within a verified grant and budget. Preserve decisions, recovery paths and independent evidence throughout maintenance. Track handoff accuracy, requirement coverage and measured resource use together. A lower cost cannot offset a failed safety or correctness check.
 
 ## Purpose and test of value
 
@@ -18,6 +22,6 @@ We will measure usefulness by successful fresh handoffs, reproducible results an
 
 ## Current boundary
 
-Only repository setup, read-only research, architecture, governance, a publication check and a Phase 1 plan are authorized. Excluded work includes changing source projects, running agents on them, developing a product CLI, operating a service, merging and releasing. The owner must approve changes to these principles.
+The owner approved the name, direction and research. The [status record](progress/STATUS.md) separates these decisions from acceptance, integration and implementation authority. Lifecycle contracts are proposals. Keep source projects read-only. A new phase, a material change or an external side effect requires applicable authority.
 
-**中文摘要**　先让陌生接手者能凭任务单和固定版本复查成果。框架独立于模型、平台与业务。执行和审核分开，角色按需设置，产品负责人保留授权、合并和发布决定权。本阶段仅立项、调研、设计、治理及下一阶段规划。
+**中文摘要**　帮助人类设计好产品，帮助 AI 正确、高效、低成本地把产品开发出来。产品负责人确认方向、核心设计、重大风险和阶段放行。AI 在明确的技术基线、范围和预算内连续工作。

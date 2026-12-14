@@ -5,7 +5,7 @@ Use the smallest set of records that lets someone else repeat the work. The proj
 ## Start and change control
 
 1. Record the task using the form below. Check the base, authority and dependencies. The owner decides major scope, rights, release and start permissions. Label unapproved designs Proposed and trials Experimental.
-2. Choose the lightest route allowed by [risk](../ARCHITECTURE.md) and [role constraints](ROLE_AND_PERMISSION_MODEL.md). Name one writer per shared record. Record sender, recipient and grant before dispatch.
+2. Determine task risk and governance profile using [§5](../ARCHITECTURE.md#5-how-much-process-is-enough). Follow the [dispatch rules](ROLE_AND_PERMISSION_MODEL.md#dispatch-rules). Name one writer per shared record. Record sender, recipient and grant before dispatch.
 3. Work in bounded packages. Preserve a failing case, make the smallest correction and rerun it alongside previous checks. Follow the [publication procedure](../../CONTRIBUTING.md). Record the remote SHA after each push.
 4. For each phase request read-only review at a fixed GitHub SHA. Attach the final SHA and PR URL to the review request after publication. A file cannot record the hash of the commit that first contains that same file.
 5. Record owner disposition separately. Merge or close only with complete deliverables, successful self-checks, readable remote candidate, independent PASS and explicit owner authority. Starting the next phase requires its own authorization.
