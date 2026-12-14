@@ -13,3 +13,9 @@ Remote readback · `afb2c46ccaa946467464998852f81bad02646d11`.
 ## WP-02 · Research
 
 [Inventory](../../research/EXTRACTION_INVENTORY.md) separates source use, trials, simulation and proposals. Source material was read in place. Public references point only to upstream documentation. No platform operations, integration, code import or live retest.
+
+Remote readback · `fd8ab2a7659e52fcc488f88caf182d0bb2746a8c`.
+
+## WP-03 · Design
+
+[Architecture](../../ARCHITECTURE.md) records twelve decisions for consideration, five trade-offs and a dependency map covering the twelve candidate areas. [Roadmap](../../ROADMAP.md) preserves all phase boundaries. No product stack, implementation or live integration is approved.
