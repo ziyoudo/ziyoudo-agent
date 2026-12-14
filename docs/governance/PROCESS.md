@@ -41,7 +41,9 @@ Use CONTINUE only for authorized work remaining, WAIT_REVIEW for a submitted can
 
 ## Independent review and corrections
 
-Read the grant and pinned remote revision in a fresh context. Compare the base and candidate. Inspect the test code before running safe checks with synthetic inputs in isolation. Exercise at least one counterexample and state what could not be verified. Keep the review report separate from the target. A moving branch, unavailable candidate or unproven independence blocks acceptance.
+Read the grant and pinned remote revision in a context independent of execution. Compare the base and candidate. Inspect the test code before running safe checks with synthetic inputs in isolation. Exercise at least one counterexample and state what could not be verified. Keep the review report separate from the target. A moving branch, unavailable candidate or unproven independence blocks acceptance.
+
+For this project the owner designated one continuing ChatGPT conversation for architecture guidance, task issuance, review coordination and course correction, and one continuing Codex conversation for development, testing, corrections and Git delivery. Guidance cannot expand a grant. Codex cannot accept its own work or change the designated reviewer. Use an additional independent context only for an identified need, such as a conflict of duties, with owner authorization. The owner retains major architecture decisions and final approval. Keep conversation identifiers and binding details private and outside Git.
 
 | Verdict | Required response |
 | --- | --- |
@@ -67,6 +69,7 @@ Keep a dated decision entry with the task, issue, alternatives, rationale, impac
 | --- | --- | --- | --- |
 | D01 · 2026-12-14 | Phase 0 only, work branch, independent phase review | Owner mandate ZA-INIT-001 v1.0. Active until superseded or closed. | Direct integration would bypass review. |
 | D02 · 2026-12-14 | Specifications first, optional local tooling later | Proposed by executor. Owner decision pending. No stack commitment. | A service now adds operational overhead before manual handoffs are tested. |
+| D03 · 2026-12-14 | Continue with the designated pair for corrections and review coordination | Owner mandate ZA-INIT-001-R1 v1.0. Phase 0 corrections and a limited communication trial only. | Replacing the coordinator on each revision loses continuity. Independent review and owner approval remain required. |
 
 When using these rules reveals a defect, record the observed failure and its scope, propose the smallest general fix, obtain the necessary task authority, verify a regression case and update the affected rule. Keep project-specific workarounds outside the common rules.
 

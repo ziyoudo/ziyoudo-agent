@@ -27,13 +27,15 @@ No repository creation, remote publishing, package download, model call, service
 
 | Package | Dependency and actor | Deliverable and exit test |
 | --- | --- | --- |
-| B1 · Contract | Start grant, Module Controller and owner | Agree on fields, safe target rules, allowed repository paths and synthetic acceptance cases. Review language options against portability, dependencies and maintenance. |
-| B2 · Manual template | B1, Executor | Write four original files and one synthetic input. A fresh reader answers the five handoff questions without chat context. |
+| B1 · Contract | Start grant, Module Controller and owner | Agree on fields, safe target rules and synthetic acceptance cases. Complete the allowlist gate below. Review language options against portability, dependencies and maintenance. |
+| B2 · Manual template | B1 gate passed, Executor | Write four original files and one synthetic input. Pass the five checks in A7 using a fresh reader. |
 | B3 · Local tool | B2 and approved implementation choice, Executor | Render those files with preview, apply and conflict handling. Prove identical output to the accepted manual example. |
-| B4 · Verification | B3, separate reviewer | Run the matrix below in disposable locations, record host-specific gaps, check the publication allowlist changes and prepare fixed-SHA review. |
+| B4 · Verification | B3, separate reviewer | Recheck B1's already approved and tested rules against the actual paths and history. Repeat the matrix in disposable locations, record host-specific gaps and prepare fixed-SHA review. |
 | B5 · Decision | B4, Independent Reviewer and owner | Review the published candidate. Record independent verdict and human disposition separately. |
 
-The Module Controller owns the scope. Use the direct route for a small manual trial. Reassess permissions and risk before adding filesystem writes. Require separate authorization for any expansion. No task starts on a failed dependency.
+**B1 allowlist gate** · Before staging or committing any new template, enumerate exact repository paths for the templates, fixture, tool and tests. Separate repository paths from generated output paths. Obtain recorded owner approval for the list and rule change. In B1 alone, implement and review the rule update, keeping intermediate snapshots checkable before the final set is required. In a disposable repository verify permitted paths, rejected lookalikes and unrelated paths, index and intermediate history, and missing required final files. Record the rule commit and results before B2. Stop on any failure or path change and reopen B1 for new authorization. Phase 0 keeps its current allowlist.
+
+Apply the [risk table](../../ARCHITECTURE.md#5-how-much-process-is-enough) to each authorized task. A separate four-file local manual trial with synthetic inputs in disposable space and no repository change, automation, shared contract change or external effect uses direct dispatch. Committing the four files requires at least Standard review. Publication and changes to publication permissions are High. Follow the [acceptance and exception rules](../../governance/ROLE_AND_PERMISSION_MODEL.md).
 
 ## Acceptance matrix
 
@@ -45,8 +47,20 @@ The Module Controller owns the scope. Use the direct route for a small manual tr
 | A4 · Conflict | Alter one file or add an unrelated one. Preview identifies the conflict. Apply returns failure with no changes to any file. |
 | A5 · Unsafe input | Missing required fields, traversal attempts or a destination linked outside the sandbox fail before any write. Outside sentinels remain intact. |
 | A6 · Failure | Inject a write interruption. Report incomplete output and do not delete user files or claim success. |
-| A7 · Independent use | A new context finds all five answers using only the output. Compare against the input and reject invented authority. |
+| A7 · Independent use | Apply the five checks below to both the B2 manual output and the B3 generated output. Require 5/5 each time. |
 | A8 · Portability | Repeat on two approved operating systems such as macOS and Linux. Name untested systems explicitly. No universal compatibility claim. |
+
+### A7 scoring
+
+Before the trial, record expected answers from the approved synthetic brief. Give a fresh reader only the four output files. Have the reviewer compare each answer and its cited file with the brief.
+
+1. State the project goal accurately.
+2. Identify permitted actions and explicit prohibitions.
+3. Identify the current task and its exact ID.
+4. Give the acceptance criteria and how to check them.
+5. Name the next decision maker and state what is authorized and what remains pending.
+
+Record one pass or fail per item. Missing, ambiguous or incorrect answers fail the item. Require all five. Inventing any permission, approval status or Git SHA immediately fails the entire trial, regardless of score.
 
 For each run retain tool version, synthetic input, expected and observed path set, before and after hashes, exit result and any discrepancy. Exclude private absolute paths. A failed case prevents acceptance. Reproduce it on a new candidate after correction.
 

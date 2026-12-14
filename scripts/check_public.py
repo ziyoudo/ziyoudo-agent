@@ -16,11 +16,18 @@ scripts/check_public.py tests/test_public.py
 RULES = {
     "key": r"-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----",
     "credential": r"(?:gh[pousr]_|github_pat_|mp[ic]_|sk-|xox[baprs]-|AKIA|ASIA)[\w-]{12,}",
-    "assignment": r"""(?:api[_-]?key|token|password|passwd|secret)["']?\s*[:=]\s*["']?[^\s"'<>]{4,}""",
-    "authorization": r"bearer\s+[\w./+=-]{8,}|://[^/\s]+:[^/\s]+@",
+    "assignment": (
+        r"""(?:api[_-]?key|token|password|passwd|secret)["']?[ \t]*[:=][ \t]*"""
+        r"""(?:(?:[|>][-+]?[ \t]*)?\r?\n[ \t]*)?"""
+        r"""(?:"[^"\r\n]+"|'[^'\r\n]+'|[^\s"'<>]{4,})"""
+    ),
+    "authorization": (
+        r"""authorization["']?\s*[:=]\s*["']?(?:basic|bearer|token)\s+[\w./+=-]{4,}"""
+        r"|bearer[ \t]+(?!authentication(?:\s|$))[\w./+=-]{8,}|://[^/\s]+:[^/\s]+@"
+    ),
     "local path": r"(?:/(?:Users|Volumes|home|private/var)/|[a-z]:[\\/]Users[\\/])",
     "private network": r"\b(?:(?:10|127)\.\d+|192\.168|172\.(?:1[6-9]|2\d|3[01]))\.\d+\.\d+\b",
-    "email": r"[\w.+-]+@(?!users\.noreply\.github\.com\b)[\w.-]+\.\w+",
+    "email": r"[\w.+-]+@([\w.+-]+\.[\w+-]+)",
 }
 
 
@@ -35,10 +42,12 @@ def scan(label, data):
         text = data.decode("utf-8")
     except UnicodeDecodeError:
         sys.exit(f"{label}: invalid UTF-8")
-    for number, line in enumerate(text.splitlines(), 1):
-        for kind, rule in RULES.items():
-            if re.search(rule, line, re.I):
-                sys.exit(f"{label}:{number}: {kind} (value withheld)")
+    for kind, rule in RULES.items():
+        for match in re.finditer(rule, text, re.I):
+            if kind == "email" and match[1].lower() == "users.noreply.github.com":
+                continue
+            number = text.count("\n", 0, match.start()) + 1
+            sys.exit(f"{label}:{number}: {kind} (value withheld)")
 
 
 def check(tree, seen):

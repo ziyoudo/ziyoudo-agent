@@ -32,13 +32,16 @@ A task revision tracks approved scope. A commit identifies one implementation of
 
 ## 5. How much process is enough?
 
-Use the highest applicable risk. Reassess at scope change, before publication and on unexpected access. If the risk is unclear, stop and ask the owner.
+Apply the first matching row, top to bottom. Reassess at scope change, before publication and on unexpected access. If the risk is unclear, stop and ask the owner.
 
 | Trigger | Proposed route | Exit |
 | --- | --- | --- |
-| Low · reversible local wording, no contract change | Module Controller directly assigns and checks the Executor's result in another context | Record scope and evidence |
-| Standard · multiple files, behavior change or shared contract | Module Controller assigns one Internal Reviewer paired with one Executor | Reviewer sends results directly to module control for acceptance |
-| High · new public disclosure, permissions, destructive actions, migrations or licensing | Require explicit authority and separate independent review. Add an internal pair for complex implementation. | Block on unresolved rights or exposure. Obtain owner approval for the specific next action. |
+| High · public disclosure, permissions, destructive actions, migrations or licensing | Explicit owner authorization and paired review by default. Direct dispatch requires a recorded owner exception. | Always require independent review of the fixed candidate and owner approval for acceptance. Stop on unclear rights or exposure. |
+| Low · isolated manual trial using only synthetic inputs in disposable local space, with no repository change, external effect, automation or shared contract change | Direct even for multiple trial files | Module Controller verifies the result separately and records the limits of the trial. |
+| Standard · multiple changed files, behavior change or shared contract | One Internal Reviewer paired with one Executor | Reviewer reports directly to the Module Controller for acceptance. |
+| Low · reversible local wording in a single file | Direct | Module Controller verifies in a separate context and records evidence. |
+
+Count files across the task, even if split across commits. Creating four mock documents by hand in the isolated trial is Low. Adding those files to a repository is at least Standard. Publishing them is High. See [dispatch and exception authority](governance/ROLE_AND_PERMISSION_MODEL.md).
 
 For every formal phase, independent review and owner approval apply even when all underlying tasks were low risk. The present mandate permits screened publication to a work branch before that review. It does not authorize a merge or release.
 

@@ -76,6 +76,57 @@ class PublicCheckTest(unittest.TestCase):
         self.git("commit", "--allow-empty", "-qm", "token" + "=synthetic-value")
         self.check(self.base, error="assignment")
 
+    def test_credentials_in_index_and_intermediate_commit(self):
+        value = "synthetic-value"
+        for field, sample in [
+            ("password", 'password' + '="two words ' + value + '"'),
+            ("quoted key", '"client_secret"' + ": 'a b " + value + "'"),
+            ("split", "token" + ":\n  " + value),
+            ("block", "api_key" + ": |-\n  " + value),
+            ("basic", "Authorization" + ": Basic " + value),
+            ("proxy", '"Proxy-Authorization"' + ':\n  "Basic ' + value + '"'),
+            ("bearer", "Authorization" + ": Bearer " + value),
+        ]:
+            base = self.git("rev-parse", "HEAD").strip()
+            self.stage("README.md", sample)
+            with self.subTest(field=field, mode="index"):
+                self.check(error="value withheld")
+            self.git("commit", "-qm", "fixture")
+            self.stage("README.md", "clean")
+            self.git("commit", "-qm", "remove fixture")
+            with self.subTest(field=field, mode="history"):
+                self.check(base, error="value withheld")
+
+    def test_email_locations(self):
+        allowed = "users.noreply.github.com"
+        for domain in (allowed, allowed.upper(), allowed + ".example.org",
+                       allowed + "-extra", allowed + "+extra", allowed + "x", "example.org"):
+            address = "synthetic-value" + "@" + domain
+            error = None if domain.lower() == allowed else "email"
+            for location in ("file", "author", "committer", "message"):
+                base = self.git("rev-parse", "HEAD").strip()
+                options = []
+                if location in ("author", "committer"):
+                    options = ["-c", location + ".email=" + address]
+                if location == "file":
+                    self.stage("README.md", address)
+                    with self.subTest(domain=domain, location="index"):
+                        self.check(error=error)
+                subject = address if location == "message" else "fixture"
+                self.git(*options, "commit", "--allow-empty", "-qm", subject)
+                self.stage("README.md", "clean")
+                self.git("commit", "--allow-empty", "-qm", "clean tip")
+                with self.subTest(domain=domain, location=location):
+                    self.check(base, error=error)
+
+    def test_normal_document_and_identity(self):
+        self.stage("README.md", "Basic authentication and Bearer authentication are supported.\n"
+                   "Use the Authorization header. Never store a password in Git.\n"
+                   "The token field is optional. Contact example@users.noreply.github.com.\n")
+        self.check()
+        self.git("commit", "-qm", "Document authentication and API key handling")
+        self.check(self.base)
+
 
 if __name__ == "__main__":
     unittest.main()

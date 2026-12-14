@@ -17,11 +17,13 @@ A role is a responsibility. An assignment names the actual actor, independent co
 
 ## Dispatch rules
 
-Use only roles needed. A small project may let the owner perform coordination. Name the person responsible for module acceptance. Do not combine execution with reviewing that same work.
+Use the first matching row in the [risk table](../ARCHITECTURE.md#5-how-much-process-is-enough). A small project may let the owner perform coordination. Name the person responsible for module acceptance. Do not combine execution with reviewing that same work.
 
 - **Paired route** · Module Controller → Internal Reviewer → Executor. Within a task each internal reviewer and executor has exactly one counterpart. Report back along the same route. The reviewer communicates directly with module control. No parallel supervisor or bypass.
-- **Direct route** · Module Controller → Executor. Without an Internal Reviewer, the Module Controller receives the result directly and assumes the corresponding acceptance checks in a separate context.
+- **Direct route** · Module Controller → Executor. Without an Internal Reviewer, the Module Controller receives the result directly, checks scope and revision, repeats acceptance checks in a separate context, records gaps and either accepts the module result or returns findings to the Executor. If no separate acceptance context exists, block acceptance.
 - **Phase review** · The Independent Reviewer reports a verdict for one SHA. The Product Owner retains final decision authority. This is separate from either module route.
+
+Only the Product Owner may approve a different route before dispatch. Record the task, revision, reason, limited scope, acceptance actor and expiry. An exception cannot waive separation, high-risk independent review, formal phase review or owner sign-off. A small team or a deadline alone grants no exception.
 
 Record task, revision, sender, recipient, action, grant, handoff reference and result. Reject cycles, unrecorded delegation, conflicting writers and duplicate pairings. End an old assignment before a recorded replacement. A correction returns through the same chain with a finding reference. A change to the candidate invalidates its earlier verdict for the new version.
 
