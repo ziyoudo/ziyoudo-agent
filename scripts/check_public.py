@@ -1,0 +1,87 @@
+"""Check the Git index or every outgoing snapshot. Run from the repository root."""
+import argparse
+import re
+import subprocess
+import sys
+
+ALLOWED = set("""
+.gitignore AGENTS.md CONTRIBUTING.md LICENSE README.md README.zh-CN.md SECURITY.md
+docs/PROJECT_CHARTER.md docs/ARCHITECTURE.md docs/ROADMAP.md
+docs/governance/OPEN_SOURCE_BOUNDARY.md docs/governance/ROLE_AND_PERMISSION_MODEL.md
+docs/governance/PROCESS.md docs/research/EXTRACTION_INVENTORY.md
+docs/progress/STATUS.md docs/progress/plans/ZA-INIT-001-plan.md
+docs/progress/plans/ZA-BOOTSTRAP-001-plan.md docs/progress/handoffs/ZA-INIT-001-handoff.md
+scripts/check_public.py tests/test_public.py
+""".split())
+RULES = {
+    "key": r"-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----",
+    "credential": r"(?:gh[pousr]_|github_pat_|sk-|xox[baprs]-|AKIA|ASIA)[\w-]{12,}",
+    "assignment": r"""(?:api[_-]?key|token|password|passwd|secret)["']?\s*[:=]\s*["']?[^\s"'<>]{4,}""",
+    "authorization": r"bearer\s+[\w./+=-]{8,}|://[^/\s]+:[^/\s]+@",
+    "local path": r"(?:/(?:Users|Volumes|home|private/var)/|[a-z]:[\\/]Users[\\/])",
+    "private network": r"\b(?:(?:10|127)\.\d+|192\.168|172\.(?:1[6-9]|2\d|3[01]))\.\d+\.\d+\b",
+    "email": r"[\w.+-]+@(?!users\.noreply\.github\.com\b)[\w.-]+\.\w+",
+}
+
+
+def git(*args):
+    return subprocess.check_output(["git", *args])
+
+
+def scan(label, data):
+    if b"\0" in data:
+        sys.exit(f"{label}: binary content")
+    try:
+        text = data.decode("utf-8")
+    except UnicodeDecodeError:
+        sys.exit(f"{label}: invalid UTF-8")
+    for number, line in enumerate(text.splitlines(), 1):
+        for kind, rule in RULES.items():
+            if re.search(rule, line, re.I):
+                sys.exit(f"{label}:{number}: {kind} (value withheld)")
+
+
+def check(tree, seen):
+    entries = git("ls-tree", "-rz", tree) if tree else git("ls-files", "-sz")
+    paths = set()
+    for entry in entries.split(b"\0")[:-1]:
+        info, path = entry.split(b"\t", 1)
+        mode, middle, last = info.decode().split()
+        name = path.decode("utf-8", errors="replace")
+        if name not in ALLOWED or mode != "100644" or (not tree and last != "0"):
+            sys.exit("Unexpected path, file mode or unresolved index entry (name withheld)")
+        paths.add(name)
+        oid = last if tree else middle
+        if oid not in seen:
+            scan(f"{tree or 'index'} {name}", git("cat-file", "blob", oid))
+            seen.add(oid)
+    if not {"LICENSE", "README.md", "scripts/check_public.py"} <= paths:
+        sys.exit("Missing repository baseline")
+    return paths
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("base", nargs="?", help="previously verified full commit SHA, exclusive")
+    parser.add_argument("--complete", action="store_true", help="require all Phase 0 files at tip")
+    args = parser.parse_args()
+    trees = [None]
+    if args.base:
+        if not re.fullmatch("[0-9a-f]{40}", args.base):
+            parser.error("supply the full baseline SHA")
+        git("merge-base", "--is-ancestor", args.base, "HEAD")
+        trees = git("rev-list", "--reverse", args.base + "..HEAD").decode().splitlines()
+        if not trees:
+            sys.exit("No outgoing commits")
+    seen = set()
+    for tree in trees:
+        if tree:
+            scan(tree, git("show", "-s", "--format=%an %ae%n%cn %ce%n%B", tree))
+        paths = check(tree, seen)
+    if args.complete and paths != ALLOWED:
+        sys.exit("Missing Phase 0 files: " + ", ".join(sorted(ALLOWED - paths)))
+    print(f"PASS: {len(trees)} snapshot(s), {len(seen)} blobs, {len(paths)} files at tip")
+
+
+if __name__ == "__main__":
+    main()
