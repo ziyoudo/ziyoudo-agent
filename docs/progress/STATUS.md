@@ -1,6 +1,6 @@
 # Ziyoudo Forge · Status and handoff
 
-**CONTINUE** · ZF-BOOTSTRAP-001 v1.0 · Phase 1 · 2026-12-14 · `work/ZF-BOOTSTRAP-001`
+**WAIT_REVIEW** · ZF-BOOTSTRAP-001 v1.0 · Phase 1 · 2026-12-14 · `work/ZF-BOOTSTRAP-001`
 
 [Charter](../PROJECT_CHARTER.md) · [Original plan and A1–A8](plans/ZA-BOOTSTRAP-001-plan.md) · [Architecture](../ARCHITECTURE.md) · [Procedure](../governance/PROCESS.md) · [Checks](../../CONTRIBUTING.md)
 
@@ -66,3 +66,29 @@ An independent read-only verifier checked all 27 exported file hashes against Gi
 - A6 · Simulated directory failure, competing file, partial write and keyboard interruption returned 1 with progress reported. No deletion or automatic repair. The tests inspect the surviving contents.
 
 Independent CLI probes on B3 · 33/33 per host (macOS 2.619 s, Ubuntu 0.998 s). Included equal-length changes, hidden extras, circular links, Unicode direction controls, a literal asset reference and simulated disk exhaustion during file four. Three completed files and the partial fourth survived. A retry refused the conflict. All manual digests matched on both hosts. Verifier samples across runs reached 304 and 300 KiB respectively. Technical verification concluded at 13:05 UTC. The controller's repeat suites took 26.80 s with 92–112 KiB sampled. The controller verified the live remote separately. No phase verdict or owner acceptance is implied.
+
+**B4 receipt · 13:02–13:06** · Remote `a76ba395dfe3a602b25ab28a5e92ca073c7f12ce`. B4 recorded the independent checks. No tool, template or test changes after B3.
+
+## B5 · Review handoff
+
+Use the [English](../../README.md) or [Chinese](../../README.zh-CN.md) quick start. The PR supplies the final full SHA, path list, timings and final scan results. Confirm that SHA before review. Compare against the Phase 1 base above and reproduce in a disposable checkout with no private data.
+
+```sh
+BASE=6b74bd344aa45936b0add766fcaecd8ae59509f7
+git diff --check "$BASE" HEAD
+git diff --name-status "$BASE" HEAD
+git diff --exit-code "$BASE" HEAD -- LICENSE
+git fsck --full
+python3 -B tests/test_public.py -v
+python3 -B tests/test_bootstrap.py -v
+python3 -B scripts/check_public.py --complete
+python3 -B scripts/check_public.py "$BASE" --complete
+```
+
+Request review of scope, A1–A8, publication history and the known limits. All changes are original code, documentation and synthetic data. The license is unchanged. Privacy and rights require human judgment in addition to the checker.
+
+The command assumes trusted templates, a trusted local parent and exclusive use during creation. A successful preview cannot guarantee later permissions or capacity. There is no multi-file transaction. No tests of hostile concurrent directory moves, physical disk exhaustion, sudden power loss, Windows, other Python versions or system-level packet capture. User text needs review before sharing or handing it to an agent. An asset reference is never fetched.
+
+Next decision belongs to the designated reviewer, then the Product Owner. Consider further platform testing based on actual demand and repeat the handoff check before expanding assignment records. No current authority to merge or to begin Phase 2.
+
+**中文交接**　手工版和工具版独立接手均为 5/5。B4 只验证固定实现版本。请按 PR 中的完整候选 SHA 独立审核，等待产品负责人另行签批。
