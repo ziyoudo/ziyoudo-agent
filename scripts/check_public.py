@@ -124,13 +124,17 @@ def main():
     parser.add_argument("base", nargs="?", help="previously verified full commit SHA, exclusive")
     parser.add_argument("--complete", action="store_true", help="require all 29 Phase 2 files at tip")
     parser.add_argument("--audit-history", action="store_true", help="audit all refs and HEAD, including roots")
-    parser.add_argument("--verify-merge", nargs=2, metavar=("CANDIDATE", "MERGE"),
+    parser.add_argument("--verify-merge", nargs=2, action="append", metavar=("CANDIDATE", "MERGE"),
                         help="check the proposed object and its range from base")
     args = parser.parse_args()
+    if args.base is not None:
+        require_commit(args.base)
     if args.audit_history and (args.base or args.complete or args.verify_merge):
         parser.error("--audit-history must run separately")
     if args.verify_merge and not args.base:
         parser.error("--verify-merge requires the verified base")
+    if args.verify_merge and len(args.verify_merge) != 1:
+        sys.exit("Check exactly one proposed merge")
     trees = [None]
     if args.base or args.audit_history:
         grafts = Path(os.getenv("GIT_GRAFT_FILE") or os.fsdecode(
@@ -141,10 +145,9 @@ def main():
     if args.audit_history:
         trees = git("rev-list", "--reverse", "--all", "HEAD").decode().splitlines()
     elif args.base:
-        require_commit(args.base)
         tip = candidate = "HEAD"
         if args.verify_merge:
-            candidate, tip = args.verify_merge
+            candidate, tip = args.verify_merge[0]
             verify_merge(args.base, candidate, tip)
         try:
             git("merge-base", "--is-ancestor", args.base, candidate)

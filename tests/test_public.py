@@ -319,6 +319,12 @@ class PublicCheckTest(unittest.TestCase):
         self.git("switch", "-q", "--detach", self.base)
         self.check("--audit-history", error="Missing repository baseline")
 
+    def test_empty_baseline_cannot_select_index(self):
+        self.check_both_modes("removed", "ghp_" + "synthetic-value", "credential")
+        self.check()
+        for options in ([], ["--complete"], ["--audit-history"]):
+            self.check("", *options, error="full commit")
+
     def test_proposed_merge_object(self):
         self.stage("README.md", "first")
         self.git("commit", "-qm", "first")
@@ -341,6 +347,8 @@ class PublicCheckTest(unittest.TestCase):
             self.check(self.base, "--verify-merge", head, oid, error=error)
 
         verify(good)
+        self.check(self.base, "--verify-merge", "", "", "--verify-merge", head, good,
+                   error="one proposed merge")
         for bad in (merge(head, self.base), merge(self.base, first, head),
                     merge(self.base, head, snapshot=self.base + "^{tree}"), head):
             verify(bad, "Merge")
