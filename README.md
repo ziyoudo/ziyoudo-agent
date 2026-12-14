@@ -9,7 +9,7 @@ An open-source, AI-native framework for the full software lifecycle. Help people
 ## Start with what you have
 
 1. [Choose an entry point](docs/ARCHITECTURE.md#entry). Bring a user and an outcome, a demo, a blueprint or the exact revision of an existing system. Reuse confirmed decisions.
-2. Write one [work item](docs/governance/PROCESS.md) with the desired change, exclusions, grant, an acceptance example and the next decision maker. Check [readiness](docs/ARCHITECTURE.md) for this change.
+2. Write one [work item](docs/governance/PROCESS.md) with the desired change, exclusions, grant, an acceptance example and the next decision maker. Check [readiness](docs/ARCHITECTURE.md#readiness) for this change.
 3. Use the [four-file trial plan](docs/ROADMAP.md) to test a fresh handoff. The lifecycle extensions are proposals. Only this repository's publication checker runs today. Bootstrap and agent scheduling remain future work.
 
 ## Walk through a real task
