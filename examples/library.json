@@ -1,0 +1,10 @@
+{
+  "project_name": "星桥书角 Reading Corner",
+  "goal": "让志愿者查看可借书目",
+  "non_goal": "本期不处理借还和真实读者信息",
+  "owner_role": "书角负责人",
+  "task_id": "LIB-001",
+  "task": "按书名检索可借书目",
+  "acceptance": "输入“星光”只返回同名可借书，无匹配显示空列表",
+  "asset_ref": "目录草图 v1"
+}

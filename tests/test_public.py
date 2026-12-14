@@ -186,6 +186,87 @@ class PublicCheckTest(unittest.TestCase):
                     error = None if case in ("legacy", "numeric") else role + " email"
                     self.check(base, error=error)
 
+    def test_phase_one_paths_and_final_snapshot(self):
+        original = """.gitignore
+        AGENTS.md
+        CONTRIBUTING.md
+        LICENSE
+        README.md
+        README.zh-CN.md
+        SECURITY.md
+        docs/ARCHITECTURE.md
+        docs/PROJECT_CHARTER.md
+        docs/ROADMAP.md
+        docs/governance/OPEN_SOURCE_BOUNDARY.md
+        docs/governance/PROCESS.md
+        docs/governance/ROLE_AND_PERMISSION_MODEL.md
+        docs/progress/STATUS.md
+        docs/progress/handoffs/ZA-INIT-001-handoff.md
+        docs/progress/plans/ZA-BOOTSTRAP-001-plan.md
+        docs/progress/plans/ZA-INIT-001-plan.md
+        docs/research/EXTRACTION_INVENTORY.md
+        scripts/check_public.py
+        tests/test_public.py""".split()
+        added = """templates/bootstrap/README.md.tmpl
+        templates/bootstrap/AGENTS.md.tmpl
+        templates/bootstrap/docs/STATUS.md.tmpl
+        templates/bootstrap/docs/TASK.md.tmpl
+        examples/library.json
+        scripts/bootstrap.py
+        tests/test_bootstrap.py""".split()
+        mixed = subprocess.run([sys.executable, str(CHECK), "--complete"], cwd=self.root,
+                               capture_output=True, text=True)
+        self.assertEqual(mixed.returncode, 1)
+        self.assertEqual(mixed.stderr.splitlines(), [
+            "Missing Phase 0 files: " + ", ".join(sorted(set(original) - {
+                "LICENSE", "README.md", "scripts/check_public.py"})),
+            "Missing Phase 1 files: " + ", ".join(sorted(added)),
+        ])
+        for path in original:
+            (self.root / path).parent.mkdir(parents=True, exist_ok=True)
+            self.stage(path, "synthetic\n")
+        self.check()
+        self.check("--complete", error="Missing Phase 1")
+        for path in added:
+            (self.root / path).parent.mkdir(parents=True, exist_ok=True)
+            self.stage(path, "synthetic\n")
+            self.check()
+            self.git("commit", "-qm", "add fixture")
+        self.check("--complete")
+        self.check(self.base, "--complete")
+        for path in original + added:
+            with self.subTest(missing=path):
+                self.git("update-index", "--force-remove", "--", path)
+                self.check("--complete", error="Missing")
+                self.git("add", "--", path)
+        self.git("update-index", "--force-remove", "--", added[0])
+        self.git("commit", "-qm", "missing template")
+        self.check(self.base)
+        self.check(self.base, "--complete", error="Missing Phase 1")
+
+    def test_phase_one_lookalikes_and_modes(self):
+        oid = self.git("rev-parse", "HEAD:README.md").strip()
+        for mode, name in [
+            ("100644", "scripts/Bootstrap.py"),
+            ("100644", "templates/bootstrap/README.md.tmpl.bak"),
+            ("100644", "examples/extra.json"),
+            ("100755", "scripts/bootstrap.py"),
+            ("120000", "templates/bootstrap/docs/TASK.md.tmpl"),
+            ("160000", "tests/test_bootstrap.py"),
+        ]:
+            with self.subTest(mode=mode, path=name):
+                base = self.git("rev-parse", "HEAD").strip()
+                obj = self.base if mode == "160000" else oid
+                self.git("update-index", "--add", "--cacheinfo", mode, obj, name)
+                self.check(error="Unexpected")
+                self.git("commit", "-qm", "invalid fixture")
+                self.git("update-index", "--force-remove", "--", name)
+                self.git("commit", "-qm", "clean tip")
+                self.check(base, error="Unexpected")
+        subprocess.run(["git", "update-index", "--index-info"], cwd=self.root, check=True,
+                       input=f"100644 {oid} 2\tscripts/bootstrap.py\n", text=True)
+        self.check(error="Unexpected")
+
 
 if __name__ == "__main__":
     unittest.main()

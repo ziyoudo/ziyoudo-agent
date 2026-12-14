@@ -28,5 +28,5 @@ git log -p "$BASE"..HEAD
 python3 scripts/check_public.py "$BASE"
 ```
 
-4. Use `--complete` with the last command for a full Phase 0 delivery. The allowlist is specific to this phase. A new path requires explicit scope and review of the rule change. If a check fails, stop before publishing. Keep raw output private.
+4. For Phase 1, B1 and B2 use the ordinary scans above and a separate comparison with each package's exact paths. From B3 onward also run `python3 -B tests/test_bootstrap.py -v` and add `--complete` to **both** scans. This requires exactly the original 20 paths plus the seven approved additions at the index or final tip. Intermediate snapshots still get all safety checks. Use the corresponding historical checker for a frozen delivery. New paths require explicit approval and independent rule verification before staging. Stop on failure and keep raw output private.
 5. Push the checked SHA to the assigned branch only. Compare `git rev-parse HEAD` with `git ls-remote origin refs/heads/<branch>`. Record the SHA, tests, limits and pending decisions in a handoff. Open a PR with the exact base and head, changed paths and review questions. A reviewer must work in a separate context. A passing check never authorizes merging.
