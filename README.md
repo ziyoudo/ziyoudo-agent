@@ -9,7 +9,7 @@ An open-source, AI-native framework for the full software lifecycle. Help people
 ## Start with what you have
 
 1. [Choose an entry point](docs/ARCHITECTURE.md#entry). Bring a user and an outcome, a demo, a blueprint or the exact revision of an existing system. Reuse confirmed decisions.
-2. Write one [work item](docs/governance/PROCESS.md) with the desired change, exclusions, grant, an acceptance example and the next decision maker. Check [readiness](docs/ARCHITECTURE.md#readiness) for this change.
+2. Use the [product worksheet](docs/product/WORKSHEET.md) in your existing [work item](docs/governance/PROCESS.md). Start with its four lines. Trace one failure back to a decision, as in the [bilingual exhibit example](examples/product-discovery.md). Both guides are in Chinese. Review existing projects read-only. Check [readiness](docs/ARCHITECTURE.md#readiness) and obtain a separate development grant even if a demo was approved.
 3. Use the offline command below to prepare a new project. Ask a fresh reader to explain the goal, permissions, task ID, checks and next decision using only the four files.
 
 ## Start a project offline

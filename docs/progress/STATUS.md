@@ -1,6 +1,6 @@
 # Ziyoudo Forge · Status and handoff
 
-**CONTINUE** · ZF-PRODUCT-001 v1.0 · Phase 2 · 2026-12-14 · `work/ZF-PRODUCT-001`
+**WAIT_REVIEW** · ZF-PRODUCT-001 v1.0 · Phase 2 · 2026-12-14 · `work/ZF-PRODUCT-001`
 
 [Charter](../PROJECT_CHARTER.md) · [Entry](../ARCHITECTURE.md#entry) · [Discovery](../ARCHITECTURE.md#discovery) · [Readiness](../ARCHITECTURE.md#readiness) · [Roles](../governance/ROLE_AND_PERMISSION_MODEL.md) · [Review](../governance/PROCESS.md) · [Publication](../../CONTRIBUTING.md)
 
@@ -28,3 +28,18 @@ On 2026-12-14 the owner approved ZF-PRODUCT-001 v1.0 following the separate **pr
 **Gate receipt.** Independent review of `849b88f357c7600cf9f65caad6cc43e3ae61b94f` passed the local rule gate before any new file entered the index. Original public tests 14/14, revised public tests 20/20, bootstrap tests 13/13 and 157/157 synthetic CLI assertions. Strict all-ref result remained exit 1 with exactly the five retained findings across 26 commits. The ordinary 27-file index and two new commits passed. Controller confirmation on macOS and Linux reproduced 20/20 and 13/13. The work branch was then pushed and the full gate SHA read back. No actual integration or settings change.
 
 **P2-01–06.** Use the [worksheet](../product/WORKSHEET.md) in an existing record or a separate authorized draft. It combines entry, interview, decision and blueprint rows, role instructions, assignment, readiness and handoff. Product Design remains advisory. A limited experiment has its own grant. No third-party files were installed or included.
+
+The remote worksheet commit `c9f7084b17e4819ff39d385e42119b905b7e4924` retained the first 27 paths and added one file. The macOS suites passed 20/20 and 13/13 in 36.11 s combined. The full review of 27 snapshots still reported the same five findings.
+
+**P2-07 · Synthetic exercise.** Start with the [exhibit case](../../examples/product-discovery.md). A facilitator and a separate participant exchanged four rounds including the final readback. An independent operator traced the answers, tested a changed field meaning and verified 8/8 discovery criteria plus zero business questions on a separate unchanged blueprint. This evidence covers the manual workflow. No upstream Skill ran.
+
+| Cases | Observed result |
+| --- | --- |
+| U1–U5 | An idea reached a scoped handoff. The mature case reused its signed decisions. A demo showing only the title for a missing translation led to a new decision. The language pair and exhibit IDs were taken as given. A follow-up on audio could have asked just about deferral. Silence granted nothing. |
+| U6–U8 | An isolated wording fix could proceed directly with separate acceptance. A route exception could not remove independent review or final approval for publication. Missing development authority or expired write permission stopped the affected work. |
+| U9–U10 | One fresh reader using only the example scored 5/5 on goal, limits, exact task, checks and decision maker. A1 traced to the original and replacement decisions and back to A1 and the A2 precondition. |
+| Delegation | The in-scope pair was allowed. Unauthorized reassignment, double pairing, self-review and expired permission were refused. A stale shared field stopped its own change only. These were scenario decisions, with no actual grants or dispatch. |
+
+**Scope and cost.** The local gate work began at 15:17 UTC. Interview and handoff ran from 15:33 to 15:40 UTC. The pre-delivery macOS suites passed 20/20 and 13/13 in 34.23 s combined. Sampled scratch usage included 2,172 KiB on the macOS gate verification and 240 KiB on the Linux gate run. Samples do not establish peak use. No real visitors, production permissions, remote integration or deployed application were tested.
+
+**Next decision.** Use the draft PR for the exact submitted head, tree and final measurements. Require 29 paths in the index and outgoing tip, all new commits checked from the verified main, and a separate strict all-ref failure reconciled against D-P2-00. Follow [the submission checks](../../CONTRIBUTING.md). The original reviewer assesses that fixed version. The owner decides acceptance and any subsequent integration separately.

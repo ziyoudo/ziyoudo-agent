@@ -9,7 +9,7 @@
 ## 带着手里的材料开始
 
 1. 用[入口表](docs/ARCHITECTURE.md#entry)判断起点。只有想法就写下用户和期望结果，已有蓝图或运行系统就带上当前版本和未决问题。
-2. 在[同一张工作单](docs/governance/PROCESS.md)中列出目标、不做的事、允许操作、验收例子和下一位决策人。先确认真实缺口，再按[就绪条件](docs/ARCHITECTURE.md#readiness)决定哪一步可以开工。
+2. 把[产品工作单](docs/product/WORKSHEET.md)开头四行填进已有[任务记录](docs/governance/PROCESS.md)。参考[双语展签案例](examples/product-discovery.md)，从一个失败场景反查决定。接入既有项目先只读。核对[就绪条件](docs/ARCHITECTURE.md#readiness)后另查开发授权，获准做 Demo 也不能直接开工。
 3. 用下面的离线命令准备新项目。让新会话只读四份文件，复述目标、权限、任务编号、验收方法和下一位决策人。
 
 ## 离线初始化新项目
