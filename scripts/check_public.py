@@ -4,7 +4,7 @@ import re
 import subprocess
 import sys
 
-ALLOWED = set("""
+PHASE_0 = set("""
 .gitignore AGENTS.md CONTRIBUTING.md LICENSE README.md README.zh-CN.md SECURITY.md
 docs/PROJECT_CHARTER.md docs/ARCHITECTURE.md docs/ROADMAP.md
 docs/governance/OPEN_SOURCE_BOUNDARY.md docs/governance/ROLE_AND_PERMISSION_MODEL.md
@@ -12,6 +12,11 @@ docs/governance/PROCESS.md docs/research/EXTRACTION_INVENTORY.md
 docs/progress/STATUS.md docs/progress/plans/ZA-INIT-001-plan.md
 docs/progress/plans/ZA-BOOTSTRAP-001-plan.md docs/progress/handoffs/ZA-INIT-001-handoff.md
 scripts/check_public.py tests/test_public.py
+""".split())
+ALLOWED = PHASE_0 | set("""
+templates/bootstrap/README.md.tmpl templates/bootstrap/AGENTS.md.tmpl
+templates/bootstrap/docs/STATUS.md.tmpl templates/bootstrap/docs/TASK.md.tmpl
+examples/library.json scripts/bootstrap.py tests/test_bootstrap.py
 """.split())
 RULES = {
     "key": r"-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----",
@@ -85,7 +90,7 @@ def check(tree, seen):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("base", nargs="?", help="previously verified full commit SHA, exclusive")
-    parser.add_argument("--complete", action="store_true", help="require all Phase 0 files at tip")
+    parser.add_argument("--complete", action="store_true", help="require all 27 Phase 1 files at tip")
     args = parser.parse_args()
     trees = [None]
     if args.base:
@@ -101,7 +106,10 @@ def main():
             check_commit(tree)
         paths = check(tree, seen)
     if args.complete and paths != ALLOWED:
-        sys.exit("Missing Phase 0 files: " + ", ".join(sorted(ALLOWED - paths)))
+        missing = ALLOWED - paths
+        groups = (missing & PHASE_0, missing - PHASE_0)
+        sys.exit("\n".join(f"Missing Phase {phase} files: " + ", ".join(sorted(group))
+                           for phase, group in enumerate(groups) if group))
     print(f"PASS: {len(trees)} snapshot(s), {len(seen)} blobs, {len(paths)} files at tip")
 
 
