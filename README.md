@@ -1,10 +1,16 @@
-# Ziyoudo Agent
+# Ziyoudo Forge
 
-[简体中文](README.zh-CN.md) · [Project charter](docs/PROJECT_CHARTER.md) · [Status](docs/progress/STATUS.md)
+**From Idea to Software.**
 
-An open-source, platform-agnostic engineering framework for AI agent collaboration, project bootstrapping, workflow orchestration, governance, and independent auditing.
+[简体中文](README.zh-CN.md) · [Charter](docs/PROJECT_CHARTER.md) · [Status and handoff](docs/progress/STATUS.md)
 
-**Phase 0 · candidate for independent review.** Start with a written task, a bounded change and a review tied to one commit. The only executable here checks this repository for publication. There is no agent runtime or installer.
+An open-source, AI-native framework for the full software lifecycle. Help people design the right product and help AI build it correctly, efficiently and at low cost.
+
+## Start with what you have
+
+1. [Check your starting point](docs/ARCHITECTURE.md). Bring a user and an outcome, a demo, a blueprint or the exact revision of an existing system. Reuse confirmed decisions.
+2. Write one [work item](docs/governance/PROCESS.md) with the desired change, exclusions, grant, an acceptance example and the next decision maker. Check [readiness](docs/ARCHITECTURE.md) for this change.
+3. Use the [four-file trial plan](docs/ROADMAP.md) to test a fresh handoff. The lifecycle extensions are proposals. Only this repository's publication checker runs today. Bootstrap and agent scheduling remain future work.
 
 ## Walk through a real task
 
@@ -25,7 +31,7 @@ The second command reads Git's index. Reviewers should also check the entire out
 | --- | --- |
 | How do the parts fit together? | [Architecture](docs/ARCHITECTURE.md) and [roadmap](docs/ROADMAP.md) |
 | Who can assign, review or approve a task? | [Permissions](docs/governance/ROLE_AND_PERMISSION_MODEL.md) and [record forms](docs/governance/PROCESS.md) |
-| What is supported by evidence? | [Practice inventory](docs/research/EXTRACTION_INVENTORY.md) and [Phase 0 review request](https://github.com/ziyoudo/ziyoudo-agent/pull/1) |
+| What is supported by evidence? | [Practice inventory](docs/research/EXTRACTION_INVENTORY.md) and [Phase 0 review request](https://github.com/ziyoudo/ziyoudo-forge/pull/1) |
 | What might come next? | [Phase 1 proposal](docs/progress/plans/ZA-BOOTSTRAP-001-plan.md) |
 | How can I contribute safely? | [Contributing](CONTRIBUTING.md), [public boundary](docs/governance/OPEN_SOURCE_BOUNDARY.md) and [security reporting](SECURITY.md) |
 
