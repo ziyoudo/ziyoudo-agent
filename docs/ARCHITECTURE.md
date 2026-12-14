@@ -1,6 +1,6 @@
 # Ziyoudo Forge · Architecture v0.2 · Proposed
 
-[Entry](#entry) · [Roadmap](ROADMAP.md)
+[Entry](#entry) · [Product discovery](#discovery) · [Roadmap](ROADMAP.md)
 
 Sections 1–12 retain the Phase 0 contracts. The lifecycle proposal below adds entry points, evidence and task-level tailoring. All examples are synthetic.
 
@@ -140,3 +140,43 @@ Do not lock a product language, database, schema engine or orchestration framewo
 工作单就地关联“需求 ID → 决策版本 → 行为和字段 → 契约 → 任务 → 验收 → 证据 → 候选 → 结论”。反向从失败的 A2 找 T2 的并发约束、F1 的权威来源和 D1。若改成允许排队，先重开 D1，再复核受影响的两页、状态枚举、约束、接口、测试和迁移。旧版通过记录保留原指向。
 
 页面交接要能还原用户动作。标注入口、角色、可见条件、正常、空、加载、失败、重试和无权状态，链接 Demo 版本，明确哪些为模拟。数据项注明定义、单位、空值、枚举变迁、唯一写入方、消费者和失效行为。由设计向实现检查所有动作，再从实现反查多出的字段或隐含权限。无界面项目以调用者、请求、结果及失败契约替代页面。只有高保真能够改变决策时才追加视觉细化。
+
+## Discovery
+
+### 需求深访与决策
+
+采用 Grill-me 的依赖式访谈，或先通过下述验收的等效流程。上游未安装时由人和助手按同一规则走查。进入时先读已授权的目标、术语、已签决策、示例及相关实现，给每条事实标明来源、版本和适用范围。发现代码与蓝图不同，同时保留“实际行为”和“期望行为”，由人裁决差异。
+
+1. 从用户结果倒推前提。把缺口分为可查事实、需要人选择的冲突、可延期细节。助手先查事实，避免请负责人复述已知内容。查不到且影响安全或业务则明确缺证。
+2. 把问题按依赖排序。一次只问当前可独立回答的一组，每题列推荐、理由、可选方案及影响。不先假定上一题的选择。新回答改变依赖时撤销无效的后续问题。
+3. 把确认结果写回工作单的决策行，包含 ID、原意、来源、备选与取舍、决定人、时间、版本、影响的场景和测试、替代哪项决定。区分建议、已确认、延期和被替代。只有可核对的人类确认才能改为已确认。延期要有责任人、截止事件和受阻动作。
+4. 每次 Demo 反馈改变预期、字段语义冲突、就绪检查暴露不可测条件或运行反馈改变目标时，仅重开受影响的分支。核心问题关闭后向负责人回读结果、边界和示例，等待确认。确认需求与授权开发分别记录。
+
+**演练**　若蓝图已写“同时仅一个人能预约”，无需再问是否排他。若 Demo 提示后来者可以排队，第一轮问“本版维持不排队吗？建议维持，便于兑现已确认的单一资格。开放排队会增加顺序和通知义务。”可同时问独立问题“是否展示读者身份？建议只显示可用性，以减少个人信息暴露。”只有批准排队后才问递补时限。未答时不创建队列任务。按钮颜色可以延期至视觉复核。若已确认单一资格且 Demo 无冲突，跳过第一题。
+
+**等效性验收**　给另一名操作者一份含已知事实、相互矛盾的 Demo、两个独立决定、一个条件分支和一个装饰项的合成材料。检查已知项零重复、主动指出冲突、独立题合并且各有理由、依赖题延后或消失、未回答不落为批准、延期有归属、字段变化只重开相关项、接手者能找到决策原件。八项全满足，再用成熟蓝图无差异样例核实零业务追问。未通过时只可人工主持，不宣称技能等效。
+
+### Product Design Agent · 产品设计助理提案
+
+沿用 Project Assistant 的咨询边界，按需启用。输入是获准读取的目标、已有资产、限制和反馈。可整理事实与冲突、准备问题、用合成场景检验术语、草拟蓝图、字段对照及验收例子。默认只读，指定写入者获得明确路径授权后才可登记已确认的原意。不得替人定需求、派发开发、批准架构、访问真实业务库、外发、安装或签收。原型写入需独立许可。
+
+交给工程总控一份带版本的工作单，包含已确认目标和非目标、术语、决策证据、关键场景、字段来源、正反例、未决项及阻塞范围。工程总控抽一条反例反向核对，确认可拆任务和缺失前提后登记接收。解释不唯一则退回对应问题，技术选型由工程侧提出，重大取舍归负责人。
+
+### Skill Registry · 按需加载候选
+
+核查于 2026-12-14。[上游 README](https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/README.md)、[包元数据](https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/package.json) 和 [MIT 许可](https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/LICENSE) 对应固定提交 `dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf`。包标称 1.3.2，该提交比 [v1.3.2 标签](https://github.com/mattpocock/skills/compare/v1.3.2...dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf) 多 57 次提交。以 SHA 和单项入口为准。以下仅做静态审查，未安装、未验证宿主执行效果。若复制或再分发受许可约束的材料，须先审查授权并保留相应版权和许可声明。本提案仅作引用。
+
+| 上游入口 | 谁在什么条件下使用 | 实际依赖及副作用 | Forge 建议 |
+| --- | --- | --- | --- |
+| [grill-me](https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/productivity/grill-me/SKILL.md) | 人主动发起，产品助理主持 | 只转调 grilling，需要宿主能调用后者 | 可选入口，单独安装不完整 |
+| [grilling](https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/productivity/grilling/SKILL.md) | 产品助理发现决策缺口 | 依赖分轮问答，上游要求分派新上下文调查事实 | 借用提问顺序。先核对调度权，无权时走人工主持流程，当前角色只查获准资料 |
+| [grill-with-docs](https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/engineering/grill-with-docs/SKILL.md) | 人要求同步术语及决策 | 同时调用 grilling 和 domain-modeling，可能写文档 | 两项依赖及路径权齐备才启用 |
+| [domain-modeling](https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/engineering/domain-modeling/SKILL.md) | 产品助理遇到同词异义或跨模块语义 | 使用 GLOSSARY-FORMAT 与 ADR-FORMAT，可能创建词表和决策文件 | 先查现有词表。只提交建议，落盘由指定写入者负责 |
+| [prototype](https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/engineering/prototype/SKILL.md) | 设计者需要检验状态或交互 | 二选一读取 LOGIC 或 UI 指引，包含写代码、运行和分支留档 | 隔离试验另行授权，禁止隐式提交、外发和转生产 |
+| [to-spec](https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/engineering/to-spec/SKILL.md) | 工程总控在需求明确后整理规格 | 需跟踪器、标签及测试边界确认，上游流程会发布并标记任务 | 默认禁用原流程。仅手工生成本地草案，未签决策不能进入开发 |
+| [handoff](https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/productivity/handoff/SKILL.md) | 交接人需要压缩上下文 | 人触发，写临时摘要并引用已有记录 | 限私有临时区，筛查敏感内容，保留正式状态原件 |
+| [writing-for-agents](https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/productivity/writing-for-agents/SKILL.md) | 规范维护者修改入口或技能 | 编写技能时还需 SKILL-MECHANICS 指引 | 按触发条件加载，验证接手效果，避免常驻整套指引 |
+
+**安装边界**　上游为 Codex 提供市场登记和插件安装两步，会在启动时更新。另有 skills CLI 按提交复制单项的路径。其示例固定安装器 [skills 1.10.1](https://registry.npmjs.org/skills/1.10.1)，元数据标记 MIT 和 Node ≥22.20.0。不把上游仓库的开发包当成访谈运行依赖。实际安装前须再审安装器和传递依赖、附属文件、宿主兼容及写入范围。优先在获准的隔离环境按完整提交、子目录和复制模式选择最小依赖集，再核锁文件和内容摘要。避免同时装两个渠道。[安装后配置](https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/engineering/setup-matt-pocock-skills/SKILL.md) 涉及跟踪器、标签、文档布局和入口写入，需单列授权。
+
+**登记与撤销**　每项记录来源、提交和文件摘要、许可与义务、入口及依赖、适用角色、触发条件、所需读写与网络、禁止动作、测试证据、维护人、批准版本、复核日期及状态。常驻只留名称、触发条件和指针。命中后先对照有效授权和依赖，再读取所需指引。新增副作用、版本漂移、许可变化或撤销立即停用，回到人工流程。清单中的八项均为候选。
