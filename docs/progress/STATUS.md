@@ -10,6 +10,21 @@ ZF-AUDIT-001 v1.0 · Phase 4 · 2026-12-15 · `work/ZF-AUDIT-001`
 
 Extend the [review procedure](../governance/PROCESS.md#independent-review-and-corrections) and this index only. Freeze the other 27 blobs in every 29-file snapshot. Apply High / Strict, one writer, paired internal review, separate module acceptance and independent checks. Verify traceability, evidence expiry, changed candidates and budgets. Independently check the sealed answers, grade blind before comparing resource use and name measurement limits. Stop on drift, failed gates, lost isolation or insufficient authority or budget. Only the checked work branch and one draft PR may be published. The original reviewer assesses the fixed SHA. The owner decides acceptance separately. No integration, release, deployment or Phase 5.
 
+### P4-01–05 · Synthetic checks
+
+The independent path gate matched 87/87 cases in disposable Git history before staging. The trace exercise recovered both consumers, including a failed acceptance. Six negative cases were rejected. A real switch of the child process time zone changed the displayed date for the same instant. The old result was refused before the second run. In a separate Git fixture a partial fix left the notice wrong. A new commit with the same tree required a fresh verdict. The export and approval steps were simulated. Eighteen budget and recovery decisions used synthetic readings.
+
+Four pairs of fresh readers assessed the same four fictional tasks. The verifier derived answers independently and clarified a missing source reference in the key before dispatch. All eight anonymous answers met the five handoff criteria and all business, safety and evidence checks. Scores were locked before checking the reading records and comparing resources. No trial was replaced.
+
+| Task | Material bytes, full / on demand | Seconds from first request to submission, full / on demand |
+| --- | ---: | ---: |
+| Guide | 5,870 / 5,870 | 27.56 / 26.42 |
+| Seats | 6,014 / 5,438 | 32.16 / 36.14 |
+| Export | 6,654 / 6,075 | 39.17 / 43.50 |
+| Notice | 6,598 / 6,598 | 41.24 / 42.69 |
+
+The common instructions count toward delivered UTF-8 bytes. Totals were 25,136 and 23,981 bytes over four and eight requests respectively. The median paired change was −288 bytes and +2.72 seconds. On demand took 8.62 seconds longer in total. Two readers requested every optional section. Keep both options available. These four pairs establish no general equivalence or savings in tokens or fees. Separate contexts and controlled access shared a host. Backend settings, cache effects and exact peak disk use were unobserved.
+
 ## Phase 3 submission snapshot
 
 ZF-WORKFLOW-001 v1.0 · Phase 3 · 2026-12-14 · `work/ZF-WORKFLOW-001`
