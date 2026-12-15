@@ -10,6 +10,14 @@ Following ZF-WORKFLOW-001-P3-00-IR-01, the owner approved P3-01–06. Extend the
 
 Test dispatch, dependencies, stops, receipt handling and changed candidates. Require a direct and a paired handoff, each with a fresh 5/5 readback. Stop on drift, missing authority, failed checks or exhausted budget. Only the work branch and one draft PR are in scope. Formal submission ends write authority. The designated reviewer checks the exact remote SHA. The owner decides acceptance and any renewed grant. No merge, release, deployment or Phase 4.
 
+### Trial record · P3-01–05
+
+A separate verifier exercised real disposable Git repositories before staging. A faulty empty-commit fixture was corrected. All 40 scope cases then matched, including a third allowed file changed and restored before the tip. The checker and its 29 paths stayed unchanged. Internal review clarified the permission intersection and the actual return of write access between batches.
+
+In the [reading festival exercise](../governance/PROCESS.md#manual-workflow), the paired task stopped between a draft and the board. The first file observation raised an unclassified event. A separate read reproduced an access-time event. We retained that gap and repeated the pause with typed event capture. No new dispatch or unauthorized write occurred in the paused scope during the repeat. The independent wording task completed and was checked while scheduling remained blocked.
+
+One relative location check failed before writing. After confirming no effect, the original operation was retried once with a verified target. The reviewer rejected an old board that displayed an absent time as midnight. The same executor corrected it. Both sides then distinguished missing time from midnight and retained an afternoon time. Two fresh readers scored 5/5 each on separate handoffs. Duplicate receipts, cycles, high-risk exceptions and changed verdicts were manual scenarios. No live scheduler or production service was exercised.
+
 ## Phase 2 submission snapshot
 
 **WAIT_REVIEW** · ZF-PRODUCT-001 v1.0 · Phase 2 · 2026-12-14 · `work/ZF-PRODUCT-001`
