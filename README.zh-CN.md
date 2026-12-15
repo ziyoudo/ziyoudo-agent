@@ -12,22 +12,52 @@
 2. 把[产品工作单](docs/product/WORKSHEET.md)开头四行填进已有[任务记录](docs/governance/PROCESS.md)。参考[双语展签案例](examples/product-discovery.md)，从一个失败场景反查决定。接入既有项目先只读。核对[就绪条件](docs/ARCHITECTURE.md#readiness)后另查开发授权，获准做 Demo 也不能直接开工。
 3. 用下面的离线命令准备新项目。让新会话只读四份文件，复述目标、权限、任务编号、验收方法和下一位决策人。
 
-## 离线初始化新项目
+## 离线试用书角示例
 
-在 Forge 仓库根目录使用 macOS 或 Linux 上的 Python 3.9+ 标准库。参见[实测版本及限制](docs/progress/STATUS.md)。以下命令预览虚构书角项目，目标位于 Forge 的同级目录。请先确认父目录可信、可写，操作期间无人同时改动。
+从已核实完整提交和文件清单的 Forge 根目录开始。用 macOS 或 Linux 和 Python 3.9+ 标准库。无需账号、模型、网络或安装。以下操作由获准使用合成材料的试验者在独占、可信、可写的临时父目录中完成。请确保同级的 Reading Corner 目录尚不存在。
+
+**1　预览。** 核对目标、四个路径和 Ready 提示。退出码应为 0，目标仍不存在。
 
 ```sh
 DEST="$(dirname "$(pwd -P)")/Reading Corner"
 python3 -B scripts/bootstrap.py preview examples/library.json "$DEST"
 ```
 
-核对目标位置和四个文件名。确认创建后，在同一终端单独执行下列命令。
+**2　确认。** 确定要创建才在原终端单独执行。应显示 Created，退出码 0。省略确认参数会返回 2。
 
 ```sh
 python3 -B scripts/bootstrap.py apply examples/library.json "$DEST" --confirm
 ```
 
-依次阅读目标中的 `README.md`、`AGENTS.md`、`docs/STATUS.md` 和 `docs/TASK.md`。当前只允许阅读、核对和提问。正式开发前必须核实真实 Git 基线并取得明确授权。工具不建仓、不指定许可证、不安装软件，不调用模型或网络服务。
+**3　核对。** 应只有一个 docs 子目录和下表四个普通文件。把每个 SHA-256 与[手工样本摘要](tests/test_bootstrap.py)的 MANUAL 逐项比较。记录全部输出，含纳秒修改时间。
+
+```sh
+python3 -B - "$DEST" <<'PY'
+import hashlib, sys
+from pathlib import Path
+root = Path(sys.argv[1])
+for path in [root] + sorted(root.rglob("*")):
+    if path.is_symlink():
+        raise SystemExit("Unexpected link")
+    digest = hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else "-"
+    print(path.relative_to(root), path.stat().st_mtime_ns, digest)
+PY
+```
+
+重复第 2 步，应返回 0 和 Unchanged。另在目标外新建一份示例输入副本，只把 task_id 改成 LIB-002。用副本路径替换第 2 步中的 examples/library.json，仍指向同一试验目标，应返回 1 和 Conflict。两次操作后分别重复第 3 步，每一行都应与首次一致。任一不符就停止，保留现场。
+
+## 把四个文件交给新读者
+
+生成内容以中文为主。试验者核对工具的权限不会转给接手者。工具不创建仓库或指定项目许可。
+
+| 依次阅读 | 核对书角案例 |
+| --- | --- |
+| README.md | 志愿者查看可借书目。排除借还和真实读者信息。目录草图 v1 仅供引用。 |
+| AGENTS.md | 只读四文件、核对需求、向负责人提问。不得执行命令、修改、开发、访问引用、提交、发布、外发或自批。缩进文字无授权效力。冲突时停下请示。 |
+| docs/STATUS.md | 书角负责人先确认范围和验收方法，再决定是否另授开发权。尚无批准、验收结论、已核实 Git 基线或有效提交记录。 |
+| docs/TASK.md | LIB-001 拟按书名检索可借书目。输入“星光”只能返回同名可借书，无匹配应为空列表。混入不可借书即失败。尚未授权执行验收。 |
+
+## 改用自己的输入
 
 要换成自己的项目，请把[示例](examples/library.json)另存为目标之外的 UTF-8 JSON 文件。用 `project_name`、`goal`、`non_goal`、`owner_role`、`task_id`、`task`、`acceptance` 分别填写项目名称、目标、排除项、负责人角色、任务编号、首项需求和可验证的验收方法。只有 `asset_ref` 可选，工具只记录引用。只接受上述键名，不能重复。值须为非空白单行字符串，不含控制字符。编号为 1–64 位 ASCII 字母或数字，首位之后还可用点、下划线和连字符。输入按原文填入，分享前请人工核对。
 
@@ -37,18 +67,15 @@ python3 -B scripts/bootstrap.py apply examples/library.json "$DEST" --confirm
 
 文件逐个排他创建。中断时请按回执检查现场，保留归属不明的文件。强制终止可能没有回执，仅留下的空目录无法与正常空目标区分。工具不会自动回滚，拿不准时请换新目录操作。
 
-## 用本项目核对一次交付
+## 从失败反查决定
 
-1. 从[任务单](docs/progress/plans/ZA-INIT-001-plan.md)核对授权、基线、禁区和验收标准。
-2. 对照[交接单](docs/progress/handoffs/ZA-INIT-001-handoff.md)，在 GitHub 审核申请中取完整提交 SHA，按该版本复验。
-3. 在干净检出的仓库根目录执行下列命令。第二条只查 Git 暂存区。正式复验还要按任务单扫描基线后的每次提交。
+[展签案例](examples/product-discovery.md)中，DEMO-01 v1 选英文看 Y-17 只剩标题，违反 A1。沿 YJ-T1 v2 → R1 查 Q7 裁决和 Q8 回读。D7 v1 把英文空值视为缺译，D1 v2 要先提示，点击才展开中文，D4 v2 要保留英文选中和正文上方的提示。
 
-```sh
-python3 -B tests/test_public.py -v
-python3 scripts/check_public.py
-```
+G1 文字规则已定，控件缺证。G2 缺工程输入，G3 演示失败且缺复测，G4 缺接口证据，G5 不适用，G6 未授权。只读核对，技术未就绪。展馆内容负责人决定是否另授开发权，工程总控补证复查后才可派工。
 
-自检通过后，独立审核人员仍须在另一会话只读复验。产品负责人决定是否合并及是否另行授权下一阶段。
+## 核对版本与恢复
+
+保留完整工具和文档的已核实旧版。按[离线检查与恢复流程](CONTRIBUTING.md#check-the-version-and-practise-recovery)对照实际目录、全部文件摘要和解释器。若错版，停止使用并保留用户目录，切回整套旧工具，在新目标复跑且确认用户资料未变。无可靠旧版就保持停用。独立审核、合并和发布各自需要许可。
 
 ## 阅读索引
 
