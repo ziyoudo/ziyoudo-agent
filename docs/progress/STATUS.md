@@ -25,6 +25,12 @@ Four pairs of fresh readers assessed the same four fictional tasks. The verifier
 
 The common instructions count toward delivered UTF-8 bytes. Totals were 25,136 and 23,981 bytes over four and eight requests respectively. The median paired change was −288 bytes and +2.72 seconds. On demand took 8.62 seconds longer in total. Two readers requested every optional section. Keep both options available. These four pairs establish no general equivalence or savings in tokens or fees. Separate contexts and controlled access shared a host. Backend settings, cache effects and exact peak disk use were unobserved.
 
+### P4-06 · Handoff
+
+The paired reviewer and module controller checked the trial record at `d85300c13b3b732cd435a14263b37567ba0a3530`. This last package updates the handoff only. Repeat the checks on the final commit including this page. Check every intermediate tree and both identities from the approved base. The full history audit must retain exactly the five historical D-P2-00 failures. A missing, changed or additional finding blocks delivery.
+
+Match the draft PR head and tree with the separate receipt. Require the independent counterexample and the 20 public checks plus 13 bootstrap tests on each of macOS and Linux, with no skips. Report gaps separately. After submission, await the designated reviewer's verdict and the owner's decision. Renew authority before any correction.
+
 ## Phase 3 submission snapshot
 
 ZF-WORKFLOW-001 v1.0 · Phase 3 · 2026-12-14 · `work/ZF-WORKFLOW-001`
