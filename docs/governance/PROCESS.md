@@ -154,6 +154,21 @@ Never carry a verdict to a changed SHA. Link corrections to findings, rerun the 
 
 只有原件可读可归属、实测成功、全部相关条件相同、在有效期内且无相关事故，才注明来源和理由引用。缺项、改动、过期或事故立即撤回对应放行，先补证或重跑。保留失败原文。模拟只支持演练。不适用要说明未触发的条件。换候选时还须证明新旧版本间该断言及其依赖不受影响，旧授权、旧裁决、发布检查和本次必跑项都不能用局部证据替代。
 
+### 复审从哪里扩展，何时结束
+
+在原发现下记一行，保留前一版的证据和处理人。
+
+```text
+发现号 / 对应验收及旧失败 / 基线、旧候选、新候选 / 修复提交
+变化点与受影响关系 / 排除理由 / 原例、新反例和结果 / 新裁决、责任人和日期
+```
+
+先比基线与新候选，查整个授权范围。再比旧、新候选，找本次修复。最后逐笔查看中间版本，查末端看不见的越界和还原。即使树相同，只要 SHA 改变就重核候选、全部公开边界和独立结论。
+
+分别从原发现和变化点沿决定、字段、接口、依赖和消费者追到验收、就绪项与证据。合并两路，每个带版本的节点只展开一次，直到没有新项。逐项写明重验或复用理由。未确认的影响先扩查整个相关模块，仍不清楚就暂停并交有权者裁决。
+
+例如通知还供导出使用，展板修好时要再验通知和导出。与名额无关且不共享前置的导览可排除。经[原链](ROLE_AND_PERMISSION_MODEL.md#dispatch-rules)退回，原例复现后核修复及新反例。只有受影响必验项通过、原发现逐一复验并获该版本相应裁决才可关闭发现。旧回执、条件通过或收到消息都不能替代复验。范围变化先升修订并重核授权。
+
 ## Decisions and learning
 
 Keep a dated decision entry with the task, issue, alternatives, rationale, impact, authority, exact scope, revision, conditions and the decision it replaces. Preserve superseded entries. Record a new entry when approval changes. A proposal does not grant authority.
