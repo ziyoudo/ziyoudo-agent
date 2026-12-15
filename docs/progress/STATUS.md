@@ -1,6 +1,8 @@
 # Ziyoudo Forge · Status and handoff
 
-**CONTINUE** · ZF-WORKFLOW-001 v1.0 · Phase 3 · 2026-12-14 · `work/ZF-WORKFLOW-001`
+ZF-WORKFLOW-001 v1.0 · Phase 3 · 2026-12-14 · `work/ZF-WORKFLOW-001`
+
+**CONTINUE** while authorized checks and delivery remain. Switch to **WAIT_REVIEW** on formal submission of this exact candidate. Verify the dated submission receipt against the PR head.
 
 ## Current task and handoff
 
@@ -17,6 +19,12 @@ A separate verifier exercised real disposable Git repositories before staging. A
 In the [reading festival exercise](../governance/PROCESS.md#manual-workflow), the paired task stopped between a draft and the board. The first file observation raised an unclassified event. A separate read reproduced an access-time event. We retained that gap and repeated the pause with typed event capture. No new dispatch or unauthorized write occurred in the paused scope during the repeat. The independent wording task completed and was checked while scheduling remained blocked.
 
 One relative location check failed before writing. After confirming no effect, the original operation was retried once with a verified target. The reviewer rejected an old board that displayed an absent time as midnight. The same executor corrected it. Both sides then distinguished missing time from midnight and retained an afternoon time. Two fresh readers scored 5/5 each on separate handoffs. Duplicate receipts, cycles, high-risk exceptions and changed verdicts were manual scenarios. No live scheduler or production service was exercised.
+
+### Independent checks and next decision · P3-06
+
+At `4e9aa23bcf0da6ba8b1d3ab640d19a0ee585ec40` a separate verifier reconstructed the batches, checked both stops and independently scored each handoff 5/5. The verifier rejected swapped times and duplicate rows even when the set of displayed values looked correct. The direct task ran after the paired executor reported stopping and before its module confirmed the stop. Only the paired scope was blocked. The evidence combines observations from separate contexts and file checks on a shared host.
+
+This final change records the handoff only. Use the draft PR and private receipt for the exact candidate SHA, both platform runs and the full audit. Each new commit must pass. The strict history audit must still report exactly the five retained D-P2-00 findings. Any further finding blocks delivery. Await independent review of that SHA and a separate owner decision. Corrections require renewed authority.
 
 ## Phase 2 submission snapshot
 
