@@ -169,6 +169,19 @@ Never carry a verdict to a changed SHA. Link corrections to findings, rerun the 
 
 例如通知还供导出使用，展板修好时要再验通知和导出。与名额无关且不共享前置的导览可排除。经[原链](ROLE_AND_PERMISSION_MODEL.md#dispatch-rules)退回，原例复现后核修复及新反例。只有受影响必验项通过、原发现逐一复验并获该版本相应裁决才可关闭发现。旧回执、条件通过或收到消息都不能替代复验。范围变化先升修订并重核授权。
 
+### 给一批工作定预算
+
+在[批次](#manual-workflow)下记一行，先列硬限、计量方法和停止责任人，再派发。用[成本规则](../ARCHITECTURE.md#economy)选择能完成任务的配置。路径、摘要和差异先交工具。常规实施可请求 High，跨模块不变量或安全异常才升至 XHigh，问题解决后回落。记录选择原因、请求配置和实际可见值。换模型先验能力与权限，不会增加授权。
+
+```text
+任务及批次 / 负责人 / 指标、单位、上限、预警、来源及覆盖区间
+起止与等待 / 实测、估算或不可观测 / 累计、余量、缺口 / 处置及恢复依据
+```
+
+分别列输入与输出 Token、模型调用、费用、上下文、墙钟与临时磁盘。订阅余量不计作本批实耗。不可观测就写明，硬限无法核实须先由负责人批准可测替代限制。例如限制试次、材料字节、执行分钟和各端空间采样值，同时留下采样间隔、遗漏时段和峰值未知。并行墙钟按区间并集计，活动中的等待计入。并发占用合计，同一授权下的返工、重测和换会话都要累计。
+
+若约定 100 单位上限和 80% 预警，用到 79 时先提示下一单位将触线，80 时预警，达到 100 即停。预计超额不启动。硬限断测时也要暂停。两轮同因无新证据，停止重复尝试并提交诊断。按[暂停流程](#manual-workflow)核实实际停止、在途效果与占用，未证停不交权。恢复要有负责人决定，重核版本、权限、余量和未完成动作。把演练值与实账分开。
+
 ## Decisions and learning
 
 Keep a dated decision entry with the task, issue, alternatives, rationale, impact, authority, exact scope, revision, conditions and the decision it replaces. Preserve superseded entries. Record a new entry when approval changes. A proposal does not grant authority.
