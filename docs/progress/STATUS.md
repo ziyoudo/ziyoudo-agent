@@ -1,6 +1,14 @@
 # Ziyoudo Forge · Status and handoff
 
-## Current handoff · ZF-ROUTE-001
+## Current handoff · ZF-DELIVERY-001
+
+The owner accepted ZF-ROUTE-001-MERGE-01-IR-02 and ZF-CORE-ADMISSION-001-IR-01. Route B is active. The approved Phase 6 core task starts at `65cdced5b953c985c56e2d964cbcf90d7d8d955a`. Phase 5 remains deferred and BLOCKED under all safeguards below. No platform access, adapter history or adapter evidence is part of this delivery.
+
+- The base has 29 files. The separate strict audit failed with five previously recorded findings across 45 commits. Retention applies only to those exact historical findings. Independent synthetic checks exercised the four permitted document boundaries before staging.
+- Verify the [two entry points](../../README.md), one-use [local receive event](../../CONTRIBUTING.md#offline-candidate-check), complete version and isolated fallback. Require fresh macOS and Linux checks on the same full candidate. Look up the actual SHA, measured results, limitations and independent verdict in the corresponding delivery and review records. Local checks cannot establish hosted CI or production recovery.
+- Only a work branch and draft review are authorized after all checks. Submission ends write access. The independent reviewer reports to the owner, who decides acceptance. No integration, release, deployment or Phase 7 grant.
+
+## Historical handoff · ZF-ROUTE-001
 
 Phase 4 is the last closed phase. The owner selected route B. Follow the [roadmap](../ROADMAP.md#分段交付与退出条件) in its original order until the owner confirms the exact integration after verification and closure review. Neither a draft PR nor a candidate review activates the change. Check the integration receipt and owner decision before relying on the exception.
 
