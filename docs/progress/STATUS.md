@@ -1,5 +1,33 @@
 # Ziyoudo Forge · Status and handoff
 
+ZF-WORKFLOW-001 v1.0 · Phase 3 · 2026-12-14 · `work/ZF-WORKFLOW-001`
+
+**CONTINUE** while authorized checks and delivery remain. Switch to **WAIT_REVIEW** on formal submission of this exact candidate. Verify the dated submission receipt against the PR head.
+
+## Current task and handoff
+
+The owner accepted Phase 2. [PR #4](https://github.com/ziyoudo/ziyoudo-forge/pull/4) merged at `3314e0a689457b92581470149d5c8eb55e4d9b89`. ZF-PRODUCT-001-MERGE-01-IR-02 closed integration. The [prior handoff](https://github.com/ziyoudo/ziyoudo-forge/blob/3314e0a689457b92581470149d5c8eb55e4d9b89/docs/progress/STATUS.md) records the earlier submission.
+
+Following ZF-WORKFLOW-001-P3-00-IR-01, the owner approved P3-01–06. Extend the [manual workflow](../governance/PROCESS.md#manual-workflow) and this index only. Keep all 29 regular files and freeze the other 27 blobs across every commit. Public delivery is High / Strict. One writer, paired review and separate module acceptance apply. A separate verifier checks scope and evidence. Keep raw records private.
+
+Test dispatch, dependencies, stops, receipt handling and changed candidates. Require a direct and a paired handoff, each with a fresh 5/5 readback. Stop on drift, missing authority, failed checks or exhausted budget. Only the work branch and one draft PR are in scope. Formal submission ends write authority. The designated reviewer checks the exact remote SHA. The owner decides acceptance and any renewed grant. No merge, release, deployment or Phase 4.
+
+### Trial record · P3-01–05
+
+A separate verifier exercised real disposable Git repositories before staging. A faulty empty-commit fixture was corrected. All 40 scope cases then matched, including a third allowed file changed and restored before the tip. The checker and its 29 paths stayed unchanged. Internal review clarified the permission intersection and the actual return of write access between batches.
+
+In the [reading festival exercise](../governance/PROCESS.md#manual-workflow), the paired task stopped between a draft and the board. The first file observation raised an unclassified event. A separate read reproduced an access-time event. We retained that gap and repeated the pause with typed event capture. No new dispatch or unauthorized write occurred in the paused scope during the repeat. The independent wording task completed and was checked while scheduling remained blocked.
+
+One relative location check failed before writing. After confirming no effect, the original operation was retried once with a verified target. The reviewer rejected an old board that displayed an absent time as midnight. The same executor corrected it. Both sides then distinguished missing time from midnight and retained an afternoon time. Two fresh readers scored 5/5 each on separate handoffs. Duplicate receipts, cycles, high-risk exceptions and changed verdicts were manual scenarios. No live scheduler or production service was exercised.
+
+### Independent checks and next decision · P3-06
+
+At `4e9aa23bcf0da6ba8b1d3ab640d19a0ee585ec40` a separate verifier reconstructed the batches, checked both stops and independently scored each handoff 5/5. The verifier rejected swapped times and duplicate rows even when the set of displayed values looked correct. The direct task ran after the paired executor reported stopping and before its module confirmed the stop. Only the paired scope was blocked. The evidence combines observations from separate contexts and file checks on a shared host.
+
+This final change records the handoff only. Use the draft PR and private receipt for the exact candidate SHA, both platform runs and the full audit. Each new commit must pass. The strict history audit must still report exactly the five retained D-P2-00 findings. Any further finding blocks delivery. Await independent review of that SHA and a separate owner decision. Corrections require renewed authority.
+
+## Phase 2 submission snapshot
+
 **WAIT_REVIEW** · ZF-PRODUCT-001 v1.0 · Phase 2 · 2026-12-14 · `work/ZF-PRODUCT-001`
 
 [Charter](../PROJECT_CHARTER.md) · [Entry](../ARCHITECTURE.md#entry) · [Discovery](../ARCHITECTURE.md#discovery) · [Readiness](../ARCHITECTURE.md#readiness) · [Roles](../governance/ROLE_AND_PERMISSION_MODEL.md) · [Review](../governance/PROCESS.md) · [Publication](../../CONTRIBUTING.md)
