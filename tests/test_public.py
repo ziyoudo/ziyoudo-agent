@@ -214,6 +214,7 @@ class PublicCheckTest(unittest.TestCase):
         examples/library.json
         scripts/bootstrap.py
         tests/test_bootstrap.py""".split()
+        product = ["docs/product/WORKSHEET.md", "examples/product-discovery.md"]
         mixed = subprocess.run([sys.executable, str(CHECK), "--complete"], cwd=self.root,
                                capture_output=True, text=True)
         self.assertEqual(mixed.returncode, 1)
@@ -221,6 +222,7 @@ class PublicCheckTest(unittest.TestCase):
             "Missing Phase 0 files: " + ", ".join(sorted(set(original) - {
                 "LICENSE", "README.md", "scripts/check_public.py"})),
             "Missing Phase 1 files: " + ", ".join(sorted(added)),
+            "Missing Phase 2 files: " + ", ".join(product),
         ])
         for path in original:
             (self.root / path).parent.mkdir(parents=True, exist_ok=True)
@@ -232,9 +234,17 @@ class PublicCheckTest(unittest.TestCase):
             self.stage(path, "synthetic\n")
             self.check()
             self.git("commit", "-qm", "add fixture")
+        self.check("--complete", error="Missing Phase 2")
+        self.check(self.base, "--complete", error="Missing Phase 2")
+        for path in product:
+            (self.root / path).parent.mkdir(parents=True, exist_ok=True)
+            self.stage(path, "synthetic\n")
+            self.check()
+            self.git("commit", "-qm", "add product fixture")
         self.check("--complete")
         self.check(self.base, "--complete")
-        for path in original + added:
+        self.check("--audit-history")
+        for path in original + added + product:
             with self.subTest(missing=path):
                 self.git("update-index", "--force-remove", "--", path)
                 self.check("--complete", error="Missing")
@@ -247,6 +257,11 @@ class PublicCheckTest(unittest.TestCase):
     def test_phase_one_lookalikes_and_modes(self):
         oid = self.git("rev-parse", "HEAD:README.md").strip()
         for mode, name in [
+            ("100644", "docs/product/worksheet.md"),
+            ("100644", "examples/product-discovery.md.bak"),
+            ("100755", "docs/product/WORKSHEET.md"),
+            ("120000", "examples/product-discovery.md"),
+            ("160000", "docs/product/WORKSHEET.md"),
             ("100644", "scripts/Bootstrap.py"),
             ("100644", "templates/bootstrap/README.md.tmpl.bak"),
             ("100644", "examples/extra.json"),
@@ -266,6 +281,117 @@ class PublicCheckTest(unittest.TestCase):
         subprocess.run(["git", "update-index", "--index-info"], cwd=self.root, check=True,
                        input=f"100644 {oid} 2\tscripts/bootstrap.py\n", text=True)
         self.check(error="Unexpected")
+
+    def test_audit_side_history_and_multiple_findings(self):
+        self.check("--audit-history")
+        self.git("switch", "-qc", "side")
+        self.stage("README.md", "password" + "=synthetic-value")
+        self.stage("private-name", "ghp_" + "synthetic-value")
+        self.git("update-index", "--force-remove", "LICENSE")
+        env = dict(os.environ, GIT_AUTHOR_EMAIL="synthetic-value",
+                   GIT_COMMITTER_EMAIL="synthetic-value" + "@example.invalid")
+        subprocess.run(["git", "commit", "-qm", "ghp_" + "synthetic-value"],
+                       cwd=self.root, env=env, check=True)
+        bad = self.git("rev-parse", "HEAD").strip()
+        self.git("commit", "--allow-empty", "-qm", "repeated bad tree")
+        again = self.git("rev-parse", "HEAD").strip()
+        self.git("rm", "-q", "private-name")
+        self.stage("README.md", "clean")
+        self.stage("LICENSE", "synthetic")
+        self.git("commit", "-qm", "clean tip")
+        self.git("switch", "-q", "--detach", self.base)
+        r = subprocess.run([sys.executable, str(CHECK), "--audit-history"], cwd=self.root,
+                           capture_output=True, text=True)
+        self.assertEqual(r.returncode, 1)
+        for kind in ("author email", "committer email", "credential", "assignment",
+                     "Unexpected path", "Missing repository baseline"):
+            self.assertTrue(any(bad in line and kind in line for line in r.stderr.splitlines()), kind)
+        self.assertIn(again + " README.md", r.stderr)
+        self.assertGreaterEqual(r.stderr.count("credential"), 3)
+        for value in ("synthetic-value", "private-name", "PASS"):
+            self.assertNotIn(value, r.stderr + r.stdout)
+
+    def test_audit_includes_unrelated_roots(self):
+        # No branch containing this second root is an ancestor of HEAD.
+        self.git("switch", "--orphan", "other")
+        self.stage("README.md", "synthetic")
+        self.git("commit", "-qm", "second root")
+        self.git("switch", "-q", "--detach", self.base)
+        self.check("--audit-history", error="Missing repository baseline")
+
+    def test_empty_baseline_cannot_select_index(self):
+        self.check_both_modes("removed", "ghp_" + "synthetic-value", "credential")
+        self.check()
+        for options in ([], ["--complete"], ["--audit-history"]):
+            self.check("", *options, error="full commit")
+
+    def test_proposed_merge_object(self):
+        self.stage("README.md", "first")
+        self.git("commit", "-qm", "first")
+        first = self.git("rev-parse", "HEAD").strip()
+        self.stage("README.md", "second")
+        self.git("commit", "-qm", "second")
+        head = self.git("rev-parse", "HEAD").strip()
+        tree = self.git("rev-parse", "HEAD^{tree}").strip()
+
+        def merge(*parents, snapshot=tree, message="trial", **identity):
+            args = ["git", "commit-tree", snapshot, "-m", message]
+            for parent in parents:
+                args += ["-p", parent]
+            return subprocess.check_output(args, cwd=self.root, text=True,
+                                           env=dict(os.environ, **identity)).strip()
+
+        good = merge(self.base, head)
+
+        def verify(oid, error=None):
+            self.check(self.base, "--verify-merge", head, oid, error=error)
+
+        verify(good)
+        self.check(self.base, "--verify-merge", "", "", "--verify-merge", head, good,
+                   error="one proposed merge")
+        for bad in (merge(head, self.base), merge(self.base, first, head),
+                    merge(self.base, head, snapshot=self.base + "^{tree}"), head):
+            verify(bad, "Merge")
+        self.check(first, "--verify-merge", head, good, error="Merge")
+        self.check(self.base, "--verify-merge", first, good, error="Merge")
+        verify(merge(self.base, head, GIT_AUTHOR_EMAIL="synthetic-value"), "author email")
+        verify(merge(self.base, head, GIT_COMMITTER_EMAIL="synthetic-value"), "committer email")
+        verify(merge(self.base, head, message="ghp_" + "synthetic-value"), "credential")
+        across = merge(self.base, head, message="synthetic-value",
+                       GIT_COMMITTER_NAME="password" + "=")
+        verify(across, "assignment")
+        self.git("update-ref", "refs/heads/across", across)
+        self.check("--audit-history", error="assignment")
+        outside = merge(snapshot=tree)
+        self.check(self.base, "--verify-merge", outside, merge(self.base, outside),
+                   error="ancestor")
+        self.check(self.base, "--verify-merge", head, good[:10], error="full commit")
+        self.check(self.base, "--verify-merge", head, tree, error="full commit")
+        self.assertEqual(self.git("rev-parse", "HEAD").strip(), head)
+
+    def test_binary_message_on_merge(self):
+        self.git("commit", "--allow-empty", "-qm", "candidate")
+        head = self.git("rev-parse", "HEAD").strip()
+        header = self.git("cat-file", "commit", head).split("\n\n", 1)[0]
+        header = header.replace("\nauthor ", f"\nparent {head}\nauthor ")
+        raw = header.encode() + b"\n\nordinary\0password" + b"=synthetic-value\n"
+        oid = subprocess.check_output(
+            ["git", "hash-object", "--literally", "-w", "-t", "commit", "--stdin"],
+            cwd=self.root, input=raw).decode().strip()
+        self.git("update-ref", "refs/heads/trial", oid)
+        self.check("--audit-history", error="binary content")
+        self.check(self.base, "--verify-merge", head, oid, error="binary content")
+
+    def test_proposed_merge_checks_intermediate_history(self):
+        self.stage("README.md", "ghp_" + "synthetic-value")
+        self.git("commit", "-qm", "unsafe")
+        self.stage("README.md", "clean")
+        self.git("commit", "-qm", "clean")
+        head = self.git("rev-parse", "HEAD").strip()
+        oid = self.git("commit-tree", "HEAD^{tree}", "-p", self.base, "-p", head,
+                       "-m", "trial").strip()
+        self.git("switch", "-q", "--detach", self.base)
+        self.check(self.base, "--verify-merge", head, oid, error="credential")
 
 
 if __name__ == "__main__":
