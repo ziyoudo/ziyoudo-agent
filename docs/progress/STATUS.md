@@ -1,5 +1,17 @@
 # Ziyoudo Forge · Status and handoff
 
+ZF-AUDIT-001 v1.0 · Phase 4 · 2026-12-15 · `work/ZF-AUDIT-001`
+
+**CONTINUE** only within the approved implementation batch. Formal submission ends write authority and moves the candidate to WAIT_REVIEW. Check the dated external receipt against the remote head.
+
+## Audit and resources
+
+[PR #5](https://github.com/ziyoudo/ziyoudo-forge/pull/5) integrated Phase 3 at `aa0c2bb07aeffe26b9d40ca195e9da31bd8bcaeb`. ZF-WORKFLOW-001-MERGE-01-IR-02 confirmed closure. The owner approved P4-01–06 after ZF-AUDIT-001-P4-00-IR-01. Keep the [previous handoff](https://github.com/ziyoudo/ziyoudo-forge/blob/aa0c2bb07aeffe26b9d40ca195e9da31bd8bcaeb/docs/progress/STATUS.md) and all historical findings intact.
+
+Extend the [review procedure](../governance/PROCESS.md#independent-review-and-corrections) and this index only. Freeze the other 27 blobs in every 29-file snapshot. Apply High / Strict, one writer, paired internal review, separate module acceptance and independent checks. Verify traceability, evidence expiry, changed candidates and budgets. Independently check the sealed answers, grade blind before comparing resource use and name measurement limits. Stop on drift, failed gates, lost isolation or insufficient authority or budget. Only the checked work branch and one draft PR may be published. The original reviewer assesses the fixed SHA. The owner decides acceptance separately. No integration, release, deployment or Phase 5.
+
+## Phase 3 submission snapshot
+
 ZF-WORKFLOW-001 v1.0 · Phase 3 · 2026-12-14 · `work/ZF-WORKFLOW-001`
 
 **CONTINUE** while authorized checks and delivery remain. Switch to **WAIT_REVIEW** on formal submission of this exact candidate. Verify the dated submission receipt against the PR head.

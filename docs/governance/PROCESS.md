@@ -132,6 +132,16 @@ Verdict / conditions / responsible actor / linked prior review and retest outcom
 
 Never carry a verdict to a changed SHA. Link corrections to findings, rerun the old and new cases and preserve the earlier report. An independent reviewer requests changes through the accountable controller.
 
+### 双向核对一项验收
+
+先把[工作单的蓝图行](../product/WORKSHEET.md#blueprint)和原始决定当作对照，锁定本次应验的需求、决定版本、任务修订、验收及关系。列明每一端应有几个关联，单列延期、未决、被替代和有理由的不适用项。分母来自这份对照。不要用收到的报告推算应测多少项。
+
+1. 从每条需求顺查有效决定，经行为、字段和契约找到**全部**消费者。逐一核任务、前置和验收，指向原始证据、候选及其实际结果。
+2. 换一个起点。从每份原件（包括失败）反查它证明哪条断言、哪个任务、谁决定的哪版需求。再查实际变更多出的行为或权限。把断链、无来源和同号异义留给责任人澄清。
+3. 逐边核两端的编号、版本、含义和出现次数。允许一对多和多对一，重复引用同一事实不能充当两次实测。列出两向缺项、多项和实际覆盖数。能还原失败只说明追踪完整，必验项失败或缺证仍阻断相应放行。
+
+例如云帆工坊的名额字段同时供展板和通知使用。分别绑定展板任务与展板验收、通知任务与通知验收。即使两张报告都在，只要互换验收号、遗漏通知或沿用已替代决定，审核者就应退回对应行。
+
 ## Decisions and learning
 
 Keep a dated decision entry with the task, issue, alternatives, rationale, impact, authority, exact scope, revision, conditions and the decision it replaces. Preserve superseded entries. Record a new entry when approval changes. A proposal does not grant authority.
