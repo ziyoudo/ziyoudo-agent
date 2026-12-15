@@ -142,6 +142,18 @@ Never carry a verdict to a changed SHA. Link corrections to findings, rerun the 
 
 例如云帆工坊的名额字段同时供展板和通知使用。分别绑定展板任务与展板验收、通知任务与通知验收。即使两张报告都在，只要互换验收号、遗漏通知或沿用已替代决定，审核者就应退回对应行。
 
+### 哪项实测仍然有效
+
+按[证据复用规则](../ARCHITECTURE.md#economy)逐条问“它今天还能证明什么”。例如按本地时间显示同一时刻，切换进程时区后，日期也可能改变。保留第一次的输入与输出，先否决跨时区沿用，再用相同程序和输入在目标时区实跑。仅改报告标签没有改变环境。
+
+在验收行旁记录以下内容，原始输出私下保存。
+
+- 原证据号、任务修订、完整候选、受测内容及输入摘要、上下游依赖、配置、系统与架构、运行时及工具版本、验收程序与具体断言。
+- 执行者及隔离证明、时间和截止条件、实测或模拟、原件位置与摘要、实际结果和局限。无 Git 基线时用材料版本及摘要。
+- 本次目标、逐项比对结果、可支持的局部断言、不能支持的结论、复核人和处置。
+
+只有原件可读可归属、实测成功、全部相关条件相同、在有效期内且无相关事故，才注明来源和理由引用。缺项、改动、过期或事故立即撤回对应放行，先补证或重跑。保留失败原文。模拟只支持演练。不适用要说明未触发的条件。换候选时还须证明新旧版本间该断言及其依赖不受影响，旧授权、旧裁决、发布检查和本次必跑项都不能用局部证据替代。
+
 ## Decisions and learning
 
 Keep a dated decision entry with the task, issue, alternatives, rationale, impact, authority, exact scope, revision, conditions and the decision it replaces. Preserve superseded entries. Record a new entry when approval changes. A proposal does not grant authority.
