@@ -1,5 +1,16 @@
 # Ziyoudo Forge · Status and handoff
 
+## Current handoff · ZF-ROUTE-001
+
+Phase 4 is the last closed phase. The owner selected route B. Follow the [roadmap](../ROADMAP.md#分段交付与退出条件) in its original order until the owner confirms the exact integration after verification and closure review. Neither a draft PR nor a candidate review activates the change. Check the integration receipt and owner decision before relying on the exception.
+
+- **Phase 5 · Deferred (BLOCKED).** Keep the isolated work and its history out of core candidates. Live checks, full acceptance and public delivery of the adapter remain blocked. Multica requests remain at zero. Resumption requires separate approval with safeguards enabled. Verify isolation and zero writes, including delayed effects. Use a preselected identity without read access and independently establish the cause of denial and absence of disclosure. Two independent hosts with distinct identities must each seal their reading of the same object before seeing the other result. Compare both with an independently frozen expectation. Simulations, unchanged snapshots, a denial code alone or two matching wrong answers cannot establish compliance. Retain evidence expiry checks, manual fallback and measurement gaps. Do not infer unused budget.
+- **Phase 6 · Separate decision required.** Once the change takes effect, the owner may consider a core-only request despite the deferral. First independently verify that all required paths work without platform accounts, calls or private platform evidence. An inseparable dependency blocks the request. Preserve every delivery and recovery check in the roadmap. Starting work requires explicit admission and an owner-approved task. Phase 7 requires its own grant.
+
+## Historical snapshots
+
+Earlier instructions and grants below describe their original revisions only.
+
 ZF-AUDIT-001 v1.0 · Phase 4 · 2026-12-15 · `work/ZF-AUDIT-001`
 
 **CONTINUE** only within the approved implementation batch. Formal submission ends write authority and moves the candidate to WAIT_REVIEW. Check the dated external receipt against the remote head.

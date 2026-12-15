@@ -1,6 +1,6 @@
 # Ziyoudo Forge · Roadmap
 
-**From Idea to Software.**　Phase 0 is accepted and merged. ZF-EVOLUTION-001 proposes a path from product discovery to operations. Every implementation phase needs its own grant. Start with a manual four-file handoff. Add an offline tool only after the manual trial succeeds. Preserve the original phase sequence and measure usefulness at each exit.
+**From Idea to Software.**　Phase 0 is accepted and merged. ZF-EVOLUTION-001 proposes a path from product discovery to operations. Every implementation phase needs its own grant. Start with a manual four-file handoff. Add an offline tool only after the manual trial succeeds. Measure usefulness at each exit. Keep the original sequence until the owner confirms the reviewed integration of this change. Then only a demonstrably platform-independent Forge core may seek separate Phase 6 admission while Phase 5 remains blocked.
 
 [Lifecycle and entry points](ARCHITECTURE.md#entry) · [Interview and skills](ARCHITECTURE.md#discovery) · [Readiness](ARCHITECTURE.md#readiness) · [Task risk](ARCHITECTURE.md#5-how-much-process-is-enough) · [Review and budgets](ARCHITECTURE.md#economy) · [Current authority](progress/STATUS.md)
 
@@ -25,9 +25,9 @@
 | 2 · 组织和就绪 | 可选角色、单一写入者、范围和就绪检查表 | 一条允许的委派，一条越权或重复配对拒绝，一项过期授权阻断。验证已有项目只补缺口 |
 | 3 · 工作流 | 风险选路、依赖批次与暂停恢复，先用表单走通 | 直派和配对均完成一次交接。变更业务假设只冻结受影响切片，迟到消息不重复生效 |
 | 4 · 审核与资源 | 需求到验收的反查、差异复审、证据复用及预算对照 | 换环境使旧证据失效，换 SHA 使旧裁决失效。先证质量等价，再报告可观测成本 |
-| 5 · 可选平台 | 经许可后先手工映射一条合成工单，再只读对照 Multica | 不同端核同一对象，验证拒绝及只读隔离。写入、自动派发、停止和回执另批 |
-| 6 · 候选交付 | 可复现的合成示例、双语入口、CI、发布和恢复说明 | 新环境独立复跑，检查实际运行版本、回退及运维责任，负责人单独批准发布 |
-| 7 · 生态 | 第二个平台或合格的按需技能，外部贡献流程 | 不改核心契约重做同一任务，能撤销适配并回到人工方式 |
+| 5 · 可选平台 | **延期，BLOCKED。** 经许可先手工映射一条合成工单，另批恢复后才能只读对照 Multica。完整验收与平台公开交付继续阻断 | 保持保护开启，核实只读隔离及零写入。预置缺权主体，独立确认拒绝源于缺少读取权限且未泄露对象。两个独立端用不同主体读取同一对象，各自封存后再相互比对，并核对事先独立冻结的人工预期。离线演练不能替代实读。写入、自动派发、停止和回执另批 |
+| 6 · 候选交付 | 仅在[路线变更生效](progress/STATUS.md)且独立证明核心无需平台账号、调用或私有平台证据后，才可另行申请核心准入。负责人批准准入并签批正式任务单后方可开工 | 可复现的合成示例、双语入口、CI、发布和恢复说明。新环境独立复跑，检查实际运行版本、回退及运维责任，负责人单独批准发布 |
+| 7 · 生态 | 不自动准入，须另批。第二个平台或合格的按需技能，外部贡献流程 | 不改核心契约重做同一任务，能撤销适配并回到人工方式 |
 
 各阶段先用人可读的规范证明价值。流程未落地前，只能报告设计或模拟结果。存在真实跨任务查询、冲突或恢复失败，且轻量方案无法解决时，再评估新存储或运行时。
 
