@@ -1,5 +1,17 @@
 # Ziyoudo Forge · Status and handoff
 
+**CONTINUE** · ZF-WORKFLOW-001 v1.0 · Phase 3 · 2026-12-14 · `work/ZF-WORKFLOW-001`
+
+## Current task and handoff
+
+The owner accepted Phase 2. [PR #4](https://github.com/ziyoudo/ziyoudo-forge/pull/4) merged at `3314e0a689457b92581470149d5c8eb55e4d9b89`. ZF-PRODUCT-001-MERGE-01-IR-02 closed integration. The [prior handoff](https://github.com/ziyoudo/ziyoudo-forge/blob/3314e0a689457b92581470149d5c8eb55e4d9b89/docs/progress/STATUS.md) records the earlier submission.
+
+Following ZF-WORKFLOW-001-P3-00-IR-01, the owner approved P3-01–06. Extend the [manual workflow](../governance/PROCESS.md#manual-workflow) and this index only. Keep all 29 regular files and freeze the other 27 blobs across every commit. Public delivery is High / Strict. One writer, paired review and separate module acceptance apply. A separate verifier checks scope and evidence. Keep raw records private.
+
+Test dispatch, dependencies, stops, receipt handling and changed candidates. Require a direct and a paired handoff, each with a fresh 5/5 readback. Stop on drift, missing authority, failed checks or exhausted budget. Only the work branch and one draft PR are in scope. Formal submission ends write authority. The designated reviewer checks the exact remote SHA. The owner decides acceptance and any renewed grant. No merge, release, deployment or Phase 4.
+
+## Phase 2 submission snapshot
+
 **WAIT_REVIEW** · ZF-PRODUCT-001 v1.0 · Phase 2 · 2026-12-14 · `work/ZF-PRODUCT-001`
 
 [Charter](../PROJECT_CHARTER.md) · [Entry](../ARCHITECTURE.md#entry) · [Discovery](../ARCHITECTURE.md#discovery) · [Readiness](../ARCHITECTURE.md#readiness) · [Roles](../governance/ROLE_AND_PERMISSION_MODEL.md) · [Review](../governance/PROCESS.md) · [Publication](../../CONTRIBUTING.md)

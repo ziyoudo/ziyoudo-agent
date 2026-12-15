@@ -24,6 +24,20 @@ Acceptance criteria / tests and counterexamples / environment / expected evidenc
 Review target / open decisions / out-of-scope requests
 ```
 
+## Manual workflow
+
+先选一个可验收的结果。沿用上面的任务表，引用[产品工作单](../product/WORKSHEET.md#blueprint)中的需求 R、决定 D、任务 T 和验收 A。先从失败例反查 A → T → R → D，再从决定顺查受影响的任务。核对[分配](../product/WORKSHEET.md#roles)和[就绪证据](../product/WORKSHEET.md#readiness)的版本。G1、G2、G3、G6 必查，分别判定 G4、G5 是否适用，未触发时写理由。缺证或失败就停相应动作。将技术就绪、授权和本次放行分别记录。按[架构 §8](../ARCHITECTURE.md#8-how-does-a-human-retain-control)取负责人授权、角色上限、任务范围和平台权限的交集。任一方未允许就拒绝对应动作。
+
+派发前、影响变化和公开前都按[架构 §5](../ARCHITECTURE.md#5-how-much-process-is-enough)判断整个任务。按[调度规则](ROLE_AND_PERMISSION_MODEL.md#dispatch-rules)核实际角色和隔离证明。风险不明先请产品负责人裁决。
+
+| §5 的结果 | 谁交给谁 | 谁核收 |
+| --- | --- | --- |
+| Low / Lite | 模块总控直派执行者，执行者直接交回 | 模块总控在与执行隔离的上下文重验，留证或退回。无法隔离则阻断验收 |
+| Standard / Standard | 模块总控经一名内审派给唯一配对的执行者 | 执行者原路交回，内审只读复验并直报模块总控，由模块总控核收 |
+| High / Strict | 核显式授权和必要的写前独审，触发 G5 时查恢复实证，默认配对 | 另须固定候选独审和产品负责人最终签批 |
+
+例外须由产品负责人事前限时、限范围批准。不得降级、自审、免除高风险独审、正式阶段独审或最终签批。小任务可将适用字段合写在原单一行。由指定记录者核对上次版本，按发生顺序登记，其他人只交回证据。
+
 ## Reusable handoff and review request
 
 ```text
